@@ -1,0 +1,18 @@
+{
+  "scento": {
+    "name": "Scento Perfume Database",
+    "repository": "https://github.com/Scento-com/perfume-dataset",
+    "commit": "086769ecf1add770ea6646bd4d88d39f0e7cddeb",
+    "snapshot": "2026-10-29",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://github.com/Scento-com/perfume-dataset/blob/086769ecf1add770ea6646bd4d88d39f0e7cddeb/README.md",
+    "attribution": "Scento — https://www.scento.com/perfume-database",
+    "terms_checked_at": "2026-11-29",
+    "files": {
+      "perfumes.csv": "726a1a2af8aef42d801b424b086415b50f6ca33dd2189d6fbd2bcbcb442bf8e5",
+      "houses.csv": "f076db1629fc1c07fe417811a55891bbfe70991319bf5c520766253f80cc9c18",
+      "materials.csv": "9b342c803f0b370e96106a4dff0ae56f1f5340bdc82c6e32d180473a9f31764c"
+    }
+  }
+}
