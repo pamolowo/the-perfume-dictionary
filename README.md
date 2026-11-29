@@ -20,6 +20,7 @@ GitOps deploy to Kubernetes.
 | `deploy/local` | kind cluster config for local Kubernetes. |
 | `.github/workflows` | CI (tests, e2e, scans, manifest validation), image build/sign, CodeQL. |
 | `infrastructure/terraform` | Cloud infrastructure (Phase 3). |
+| `data/catalogue` | Pinned open datasets, the reviewed manifest of perfumes, import reports (ADR 0008). |
 | `docs` | PRD, architecture, decisions (ADRs), runbooks, roadmap, progress. |
 
 ## Quick start
