@@ -56,12 +56,19 @@ class DataSource(UUIDPk, Timestamps, Base):
     __tablename__ = "data_sources"
     name: Mapped[str] = mapped_column(String(200))
     slug: Mapped[str] = mapped_column(String(200), unique=True)
-    access_method: Mapped[str] = mapped_column(String(50))  # feed | api | manual | synthetic
+    access_method: Mapped[str] = mapped_column(String(50))  # feed | api | manual | synthetic | open_dataset
     licence: Mapped[str] = mapped_column(Text)
     redistribution_allowed: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     is_synthetic: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    # Licensing record (see docs/licences/): what we read, where, and when.
+    licence_url: Mapped[str | None] = mapped_column(String(500))
+    terms_url: Mapped[str | None] = mapped_column(String(500))
+    terms_checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    attribution_text: Mapped[str | None] = mapped_column(Text)
     __table_args__ = (
-        CheckConstraint("access_method IN ('feed','api','manual','synthetic')", name="access_method_known"),
+        CheckConstraint(
+            "access_method IN ('feed','api','manual','synthetic','open_dataset')", name="access_method_known"
+        ),
     )
 
 
@@ -78,8 +85,15 @@ class Brand(UUIDPk, Timestamps, Provenance, Base):
     slug: Mapped[str] = mapped_column(String(200), unique=True)
     country: Mapped[str | None] = mapped_column(String(2))  # ISO 3166-1 alpha-2
     website: Mapped[str | None] = mapped_column(String(500))
+    # Catalogue segment, an editorial property of the house (drives the selection targets).
+    segment: Mapped[str | None] = mapped_column(String(20), index=True)
     perfumes: Mapped[list["Perfume"]] = relationship(back_populates="brand")
-    __table_args__ = (CheckConstraint("country IS NULL OR country ~ '^[A-Z]{2}$'", name="country_iso2"),)
+    __table_args__ = (
+        CheckConstraint("country IS NULL OR country ~ '^[A-Z]{2}$'", name="country_iso2"),
+        CheckConstraint(
+            "segment IS NULL OR segment IN ('designer','niche','middle_eastern','affordable')", name="segment_known"
+        ),
+    )
 
 
 class Perfumer(UUIDPk, Timestamps, Provenance, Base):
@@ -132,6 +146,9 @@ class Perfume(UUIDPk, Timestamps, Provenance, Base):
         ForeignKey("fragrance_families.id", ondelete="SET NULL"), index=True
     )
     gender_positioning: Mapped[str | None] = mapped_column(String(20))
+    # Set when the composition is specific to one concentration (Sauvage EDT vs EDP are different perfumes).
+    concentration: Mapped[Concentration | None] = mapped_column(_enum(Concentration, "concentration"))
+    status: Mapped[str] = mapped_column(String(20), default="unknown", server_default="unknown")
 
     brand: Mapped[Brand] = relationship(back_populates="perfumes")
     family: Mapped[FragranceFamily | None] = relationship()
@@ -149,7 +166,11 @@ class Perfume(UUIDPk, Timestamps, Provenance, Base):
     )
 
     __table_args__ = (
-        UniqueConstraint("brand_id", "name", name="uq_perfumes_brand_name"),
+        UniqueConstraint(
+            "brand_id", "name", "concentration", name="uq_perfumes_brand_name_concentration",
+            postgresql_nulls_not_distinct=True,
+        ),
+        CheckConstraint("status IN ('in_production','discontinued','unknown')", name="status_known"),
         CheckConstraint("release_year IS NULL OR release_year BETWEEN 1700 AND 2100", name="release_year_range"),
         CheckConstraint(
             "gender_positioning IS NULL OR gender_positioning IN ('feminine','masculine','unisex')",
@@ -195,9 +216,14 @@ class PerfumeAccord(Base):
         ForeignKey("accords.id", ondelete="RESTRICT"), primary_key=True, index=True
     )
     strength: Mapped[int] = mapped_column(SmallInteger)
+    # derived = computed from the note pyramid; editorial = set by our editors; source = supplied by a data source.
+    method: Mapped[str] = mapped_column(String(12), default="derived", server_default="derived")
     perfume: Mapped[Perfume] = relationship(back_populates="accord_links")
     accord: Mapped[Accord] = relationship()
-    __table_args__ = (CheckConstraint("strength BETWEEN 1 AND 100", name="strength_range"),)
+    __table_args__ = (
+        CheckConstraint("strength BETWEEN 1 AND 100", name="strength_range"),
+        CheckConstraint("method IN ('derived','editorial','source')", name="method_known"),
+    )
 
 
 class PerfumePerfumer(Base):
