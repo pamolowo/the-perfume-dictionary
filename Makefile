@@ -25,6 +25,12 @@ dev-api: ## Run the API with reload (needs Postgres and .env)
 	cd apps/api && .venv/bin/alembic upgrade head && .venv/bin/uvicorn app.main:app --reload
 seed: ## Load reference data + SYNTHETIC demo catalogue (idempotent)
 	cd apps/api && .venv/bin/python -m app.seed
+catalogue-dry-run: ## Dry-run an import batch: make catalogue-dry-run b=1 (catalogue untouched; report in data/catalogue/reports)
+	cd apps/api && .venv/bin/python -m app.catalogue_import run --batch $(b)
+catalogue-publish: ## Publish the APPROVED rows of a batch: make catalogue-publish b=1
+	cd apps/api && .venv/bin/python -m app.catalogue_import run --batch $(b) --publish
+catalogue-review: ## List open review items from imports
+	cd apps/api && .venv/bin/python -m app.catalogue_import review
 migration: ## Autogenerate a migration: make migration m="add perfume launch date"
 	cd apps/api && .venv/bin/alembic revision --autogenerate -m "$(m)"
 dev-web: ## Run the website with hot reload
@@ -54,4 +60,4 @@ k8s-deploy: ## Rebuild images and redeploy to the kind cluster
 k8s-down: ## Delete the kind cluster
 	bash scripts/k8s-local.sh down
 
-.PHONY: help up down reset logs install dev-api seed migration dev-web lint test e2e api-types k8s-validate k8s-up k8s-deploy k8s-down
+.PHONY: help up down reset logs install dev-api seed catalogue-dry-run catalogue-publish catalogue-review migration dev-web lint test e2e api-types k8s-validate k8s-up k8s-deploy k8s-down
