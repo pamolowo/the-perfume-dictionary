@@ -118,13 +118,41 @@ function Bottles({ variants }: { variants: Schemas["VariantOut"][] }) {
   );
 }
 
+const FACT_LABEL: Record<string, string> = {
+  name: "Name", brand: "House", concentration: "Concentration", release_year: "Launch year", perfumers: "Perfumers",
+  "notes.top": "Top notes", "notes.heart": "Heart notes", "notes.base": "Base notes", family: "Family",
+  description: "Description",
+};
+
+/** Where every fact on the page comes from, and the licence credit the source requires. */
 function Provenance({ p }: { p: Schemas["PerfumeDetail"] }) {
+  const ds = p.data_source;
+  const sources = p.sources ?? [];
   return (
-    <aside aria-label="About this record" className="rounded-md bg-sunk px-5 py-4 text-sm text-muted">
+    <aside aria-label="About this record" className="space-y-3 rounded-md bg-sunk px-5 py-4 text-sm text-muted">
       <p>
-        Source: {p.data_source?.name ?? "not recorded"}.{" "}
-        {p.last_verified_at ? <>Last verified <time dateTime={p.last_verified_at}>{longDate(p.last_verified_at)}</time>.</> : "Not yet verified against an official source."}
+        Source: {ds?.name ?? "not recorded"}
+        {ds?.licence_url && <>, licensed <a href={ds.licence_url} className="underline underline-offset-4" rel="license">{ds.licence.split(".")[0]}</a></>}.{" "}
+        {p.last_verified_at ? <>Last verified <time dateTime={p.last_verified_at}>{longDate(p.last_verified_at)}</time>.</> : "Not yet verified against the house's own page."}
       </p>
+      {ds?.attribution_text && !ds.is_synthetic && (
+        <p>Credit: {ds.attribution_text}. Main accords are derived by The Perfume Dictionary from the published notes.</p>
+      )}
+      {sources.length > 0 && (
+        <details>
+          <summary className="cursor-pointer">Sources for each fact ({sources.length})</summary>
+          <ul className="mt-2 space-y-1">
+            {sources.map((s) => (
+              <li key={`${s.field}-${s.source}`}>
+                {FACT_LABEL[s.field] ?? s.field}:{" "}
+                {s.source_url ? <a href={s.source_url} className="underline underline-offset-4">{s.source}</a> : s.source},
+                retrieved <time dateTime={s.retrieved_at}>{longDate(s.retrieved_at)}</time>
+                {s.verified_at && <>, verified <time dateTime={s.verified_at}>{longDate(s.verified_at)}</time></>}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </aside>
   );
 }

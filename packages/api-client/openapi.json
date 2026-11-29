@@ -308,6 +308,17 @@
       "title": "Access Method",
       "type": "string"
      },
+     "attribution_text": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Attribution Text"
+     },
      "id": {
       "format": "uuid",
       "title": "Id",
@@ -320,6 +331,17 @@
      "licence": {
       "title": "Licence",
       "type": "string"
+     },
+     "licence_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Licence Url"
      },
      "name": {
       "title": "Name",
@@ -341,7 +363,9 @@
      "access_method",
      "licence",
      "redistribution_allowed",
-     "is_synthetic"
+     "is_synthetic",
+     "licence_url",
+     "attribution_text"
     ],
     "title": "DataSourceOut",
     "type": "object"
@@ -383,6 +407,56 @@
      "error"
     ],
     "title": "ErrorResponse",
+    "type": "object"
+   },
+   "FactSourceOut": {
+    "properties": {
+     "field": {
+      "description": "Which fact this cites, e.g. notes.top, release_year",
+      "title": "Field",
+      "type": "string"
+     },
+     "retrieved_at": {
+      "format": "date-time",
+      "title": "Retrieved At",
+      "type": "string"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "source_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Url"
+     },
+     "verified_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Verified At"
+     }
+    },
+    "required": [
+     "field",
+     "source",
+     "source_url",
+     "retrieved_at",
+     "verified_at"
+    ],
+    "title": "FactSourceOut",
     "type": "object"
    },
    "FamilyOut": {
@@ -746,6 +820,12 @@
    },
    "PerfumeAccordOut": {
     "properties": {
+     "method": {
+      "default": "derived",
+      "description": "derived (computed from the note pyramid), editorial or source",
+      "title": "Method",
+      "type": "string"
+     },
      "name": {
       "title": "Name",
       "type": "string"
@@ -763,7 +843,8 @@
     "required": [
      "slug",
      "name",
-     "strength"
+     "strength",
+     "method"
     ],
     "title": "PerfumeAccordOut",
     "type": "object"
@@ -779,6 +860,16 @@
      },
      "brand": {
       "$ref": "#/components/schemas/BrandSummary"
+     },
+     "concentration": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Concentration"
+       },
+       {
+        "type": "null"
+       }
+      ]
      },
      "data_source": {
       "anyOf": [
@@ -872,6 +963,14 @@
       "title": "Slug",
       "type": "string"
      },
+     "sources": {
+      "description": "One citation per published fact",
+      "items": {
+       "$ref": "#/components/schemas/FactSourceOut"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
      "variants": {
       "items": {
        "$ref": "#/components/schemas/VariantOut"
@@ -895,7 +994,9 @@
      "notes",
      "accords",
      "perfumers",
-     "data_source"
+     "concentration",
+     "data_source",
+     "sources"
     ],
     "title": "PerfumeDetail",
     "type": "object"

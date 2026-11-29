@@ -14,6 +14,7 @@ from app.models import (
     Accord,
     Brand,
     DataSource,
+    FactSource,
     FragranceFamily,
     Note,
     NoteAlias,
@@ -167,9 +168,19 @@ def perfume_detail_dict(p: Perfume, db: Session) -> dict:
                                       "is_synthetic", "last_verified_at", "brand", "family",
                                       "variants")},
         "notes": pyramid_of(p),
-        "accords": [{"slug": a.accord.slug, "name": a.accord.name, "strength": a.strength} for a in p.accord_links],
+        "accords": [{"slug": a.accord.slug, "name": a.accord.name, "strength": a.strength, "method": a.method}
+                    for a in p.accord_links],
         "perfumers": [link.perfumer for link in p.perfumer_links],
+        "concentration": p.concentration,
         "data_source": source,
+        "sources": [
+            {"field": f.field, "source": ds_name, "source_url": f.source_url, "retrieved_at": f.retrieved_at,
+             "verified_at": f.verified_at}
+            for f, ds_name in db.execute(
+                select(FactSource, DataSource.name).join(DataSource, FactSource.data_source_id == DataSource.id)
+                .where(FactSource.entity_type == "perfume", FactSource.entity_id == p.id)
+                .order_by(FactSource.field))
+        ],
     }
 
 

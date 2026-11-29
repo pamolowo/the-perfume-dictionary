@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <div role="note" className="bg-accent-wash px-4 py-2 text-center text-[13px]">
-          Preview: the catalogue is fictional sample data, not real products.
+          Preview site, catalogue in progress. Records marked “sample” are fictional test data.
         </div>
         <SiteHeader />
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]">

@@ -16,7 +16,11 @@ export function SiteFooter() {
           {NAV.map((n) => <Link key={n.href} href={n.href} className="hover:text-foreground">{n.label}</Link>)}
         </nav>
         <div className="space-y-2 text-subtle">
-          <p>Preview build. Every perfume, house and perfumer shown is fictional sample data.</p>
+          <p>Preview build. Records marked &ldquo;sample&rdquo; are fictional test data.</p>
+          <p>
+            Perfume notes include the <a href="https://www.scento.com/perfume-database" className="underline underline-offset-4">Scento Perfume Database</a>,{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/" rel="license" className="underline underline-offset-4">CC BY 4.0</a>.
+          </p>
           <Suspense fallback={<p>Checking the API…</p>}>
             <BuildInfo />
           </Suspense>

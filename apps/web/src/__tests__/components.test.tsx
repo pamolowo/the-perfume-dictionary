@@ -33,7 +33,7 @@ describe("NotePyramid", () => {
 
 describe("AccordBars", () => {
   it("describes strength in words and never claims to be a measurement", () => {
-    render(<AccordBars accords={[{ slug: "woody", name: "Woody", strength: 100 }, { slug: "citrus", name: "Citrus", strength: 20 }]} />);
+    render(<AccordBars accords={[{ slug: "woody", name: "Woody", strength: 100, method: "derived" }, { slug: "citrus", name: "Citrus", strength: 20, method: "derived" }]} />);
     expect(screen.getByRole("link", { name: "Woody" })).toHaveAttribute("href", "/accords/woody");
     expect(screen.getByText("dominant")).toBeInTheDocument();
     expect(screen.getByText("subtle")).toBeInTheDocument();
