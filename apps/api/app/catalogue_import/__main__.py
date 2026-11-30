@@ -1,7 +1,8 @@
 """Catalogue import CLI.
 
   python -m app.catalogue_import run --batch 1                 # dry run: stage, match, report; catalogue untouched
-  python -m app.catalogue_import run --batch 1 --publish       # publish approved, review-free records
+  python -m app.catalogue_import run --batch 1 --publish       # publish approved, checked, review-free records
+  python -m app.catalogue_import run --batch 1 --publish --skip-house-check   # ...including unchecked ones
   python -m app.catalogue_import checklist --batch 1           # what to check on each house's page
   python -m app.catalogue_import verify M0001 --url https://... --by "name" [--fields name,concentration,notes]
   python -m app.catalogue_import review                        # list open review items
@@ -40,7 +41,8 @@ def cmd_run(args) -> int:
     rows = ManifestRow.read(Path(args.manifest))
     with SessionLocal() as db:
         importer = Importer(db, src, ScentoDataset(directory).load(), code_version=_code_version())
-        run, outcomes = importer.run(rows, str(args.batch), "publish" if args.publish else "dry_run")
+        run, outcomes = importer.run(rows, str(args.batch), "publish" if args.publish else "dry_run",
+                                     require_check=not args.skip_house_check)
         report = render(db, run, src, outcomes)
         db.commit()
     out = Path(args.report or DATA_DIR / "reports" / f"batch-{args.batch}-{run.mode}.md")
@@ -123,6 +125,8 @@ def main(argv: list[str] | None = None) -> int:
     r = sub.add_parser("run")
     r.add_argument("--batch", required=True)
     r.add_argument("--publish", action="store_true")
+    r.add_argument("--skip-house-check", action="store_true",
+                   help="publish approved rows not yet checked against the house page (they show as unverified)")
     r.add_argument("--manifest", default=str(DATA_DIR / "manifest.csv"))
     r.add_argument("--dataset-dir", help="local copy of the pinned dataset (checksums still verified)")
     r.add_argument("--report")

@@ -79,8 +79,10 @@ def render(db: Session, run: ImportRun, src: PinnedSource, outcomes: list[Outcom
     pending = [o for o in outcomes if o.unverified]
     checkable = [o for o in outcomes if o.status not in ("review", "missing")]
     lines += ["", "## Checked against the house's own page", "",
-              f"Required before publishing (owner decision, 2026-11-30). Checked: **{len(checkable) - len(pending)}** "
-              f"of {len(checkable)}.", ""]
+              (f"**Check skipped for this publish** (owner decision, 2026-11-30): "
+               f"{run.counts['published_unchecked']} records went live unchecked and show as not yet verified. "
+               if "published_unchecked" in run.counts else "Required before publishing unless the owner skips it. ")
+              + f"Checked: **{len(checkable) - len(pending)}** of {len(checkable)}.", ""]
     why = Counter(o.unverified for o in pending)
     lines += [f"- {n} × {w}" for w, n in why.most_common()]
     lines += [f"  - {o.manifest_id} {o.name} ({o.house})" for o in pending

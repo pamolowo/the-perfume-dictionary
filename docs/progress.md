@@ -1,6 +1,6 @@
 # Progress
 
-## Phase 1.5 — real catalogue (batch 1 approved; waiting for house-page checks before publishing)
+## Phase 1.5 — real catalogue (batch 1 approved; ready to publish)
 
 **Verified here:** migration 0002 up/down/up with data and `alembic check` clean; 79 API tests (22 new for the
 pipeline); batch 1 dry run on a production-like database (no synthetic seed): 100 new, 0 review, catalogue untouched;
@@ -12,10 +12,11 @@ and 8 per-fact citations; web lint/build and 26 e2e runs pass.
 
 **Owner decisions (2026-11-30):** batch 1 approved (all 100); affordable perfumes to be hand-researched and cited to
 house pages; keep all 8 families (Chypre/Fougère by hand); Amouage counts as Middle Eastern; **every record is checked
-by a person against the house's own page before it is published** — enforced by the pipeline (93 API tests).
+by a person against the house's own page** — built and tested, then **deferred** the same day: `make
+catalogue-publish` currently skips it, records show as not yet verified (95 API tests).
 
-**Next:** owner works through `data/catalogue/reports/batch-1-checklist.md` (`make catalogue-verify …`), then
-`make catalogue-publish b=1`. Claude drafts batch 2 and starts the hand-researched affordable records.
+**Next:** owner runs `make catalogue-publish b=1` locally (real batch 1, verified here twice: 100 published, 0
+uncited, 0 duplicates, 100 unverified). Claude drafts batch 2 and starts the hand-researched affordable records.
 
 
 ## Phase 2 — website ✅ released v0.3.0

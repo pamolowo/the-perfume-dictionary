@@ -15,9 +15,10 @@ versions follow [SemVer](https://semver.org/).
 - Perfume API: per-fact `sources`, accord `method`, `concentration`, licence and attribution on the data source.
 - Website: licence credit, per-fact sources and "derived from the published notes" labelling; footer credit.
 - Publishing requires a person's check against the perfume house's own page (`make catalogue-checklist`,
-  `make catalogue-verify`); checked facts get a verified citation and the perfume a "last verified" date.
+  `make catalogue-verify`); checked facts get a verified citation and the perfume a "last verified" date. The owner
+  deferred the requirement: `make catalogue-publish` skips it for now (`--skip-house-check`) and reports the count.
 - Batch 1 approved by the owner; Amouage counted as Middle Eastern.
-- CI: catalogue dry run against the pinned dataset with the report kept as an artifact. 36 new tests (93 total).
+- CI: catalogue dry run against the pinned dataset with the report kept as an artifact. 38 new tests (95 total).
 
 
 ### Added — Phase 2: website

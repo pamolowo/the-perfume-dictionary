@@ -27,8 +27,9 @@ seed: ## Load reference data + SYNTHETIC demo catalogue (idempotent)
 	cd apps/api && .venv/bin/python -m app.seed
 catalogue-dry-run: ## Dry-run an import batch: make catalogue-dry-run b=1 (catalogue untouched; report in data/catalogue/reports)
 	cd apps/api && .venv/bin/python -m app.catalogue_import run --batch $(b)
-catalogue-publish: ## Publish approved rows checked against house pages: make catalogue-publish b=1
-	cd apps/api && .venv/bin/python -m app.catalogue_import run --batch $(b) --publish
+# House-page check deferred by the owner (2026-11-30): remove --skip-house-check to require it again.
+catalogue-publish: ## Publish approved rows of a batch (house-page check currently skipped): make catalogue-publish b=1
+	cd apps/api && .venv/bin/python -m app.catalogue_import run --batch $(b) --publish --skip-house-check
 catalogue-checklist: ## Write what to check on each house's page: make catalogue-checklist b=1
 	cd apps/api && .venv/bin/python -m app.catalogue_import checklist --batch $(b)
 catalogue-verify: ## Record a house-page check: make catalogue-verify id=M0001 url=https://... by=NAME [fields=name,concentration,notes]

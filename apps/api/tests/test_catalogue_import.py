@@ -340,3 +340,22 @@ def test_amouage_counts_as_middle_eastern():
 
     cat = Catalogue(perfumes={}, houses={"amouage": {"type": "niche"}}, materials={}, material_by_name={})
     assert M.segment_of(cat, "amouage") == "middle_eastern"
+
+
+def test_the_owner_can_skip_the_check_and_records_stay_unverified(db, importer):
+    run, out = importer.run(rows(("rose-noir", "designer"), checked=False), "1", "publish", require_check=False)
+    assert out[0].status == "published" and run.counts["published_unchecked"] == 1
+    p = db.scalar(select(Perfume).where(Perfume.name == "Rose Noir"))
+    assert p.last_verified_at is None
+    assert not db.scalar(select(DataSource).where(DataSource.slug == "house_pages"))
+    assert not uncited_published(db, importer.src.key)  # still fully cited to the open dataset
+    assert "Check skipped for this publish" in render(db, run, importer.src, out)
+
+
+def test_skipping_still_refuses_unapproved_rows_and_keeps_valid_checks(db, importer):
+    _, out = importer.run(rows(("rose-noir", "designer"), status="proposed", checked=False), "1", "publish",
+                          require_check=False)
+    assert out == []
+    importer.run(rows(("rose-noir", "designer")), "1", "publish", require_check=False)
+    p = db.scalar(select(Perfume).where(Perfume.name == "Rose Noir"))
+    assert p.last_verified_at is not None

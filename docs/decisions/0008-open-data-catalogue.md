@@ -24,6 +24,9 @@ machine-predicted values.
 7. **A person checks every record against the perfume house's own page before it is published** (owner decision,
    2026-11-30). The manifest records the page, the facts confirmed, who and when; publish refuses unchecked rows and
    pages that are not the house's own. Confirmed facts get a second, verified citation.
+   **Deferred the same day by the owner:** `make catalogue-publish` passes `--skip-house-check`, so approved rows
+   publish unchecked; they show "Not yet verified against the house's own page", each run's report states how many
+   went live unchecked, and checks recorded later still add verified citations. Re-enable by removing the flag.
 8. Owner segment decisions override the source's house type where they differ: Amouage is Middle Eastern.
 9. "Inspired by" / "dupe" relations are rejected by a database check constraint (ADR 0006).
 

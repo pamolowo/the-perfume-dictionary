@@ -16,7 +16,9 @@ make catalogue-checklist b=1      # reports/batch-1-checklist.md: what the recor
 make catalogue-verify id=M0001 url=https://www.ysl.com/... by=pamolowo            # page shows name, concentration, notes
 make catalogue-verify id=M0002 url=https://... by=pamolowo fields=name,concentration  # page lists no notes
 # commit manifest.csv in a PR
-make catalogue-publish b=1        # publishes approved, checked rows with no open review items
+make catalogue-publish b=1        # publishes approved rows with no open review items
+                                  # (house-page check currently skipped by the owner: unchecked rows publish as
+                                  #  "not yet verified"; remove --skip-house-check in the Makefile to require it)
 make catalogue-review             # anything waiting for a decision
 ```
 

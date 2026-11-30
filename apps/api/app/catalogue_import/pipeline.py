@@ -370,7 +370,10 @@ class Importer:
         self.db.flush()
 
     # ── one run ─────────────────────────────────────────────────────────────────────────────────────────────────
-    def run(self, rows: list[ManifestRow], batch: str, mode: str) -> tuple[ImportRun, list[Outcome]]:
+    def run(self, rows: list[ManifestRow], batch: str, mode: str,
+            require_check: bool = True) -> tuple[ImportRun, list[Outcome]]:
+        """``require_check=False`` publishes approved rows not yet checked against the house page (owner decision
+        2026-11-30: check deferred). They stay unverified on the site; checked rows still get verified citations."""
         ds = self.ensure_reference()
         run = ImportRun(provider=self.src.key, dataset_version=self.src.commit, dataset_checksum=self.src.checksum,
                         manifest_batch=batch, code_version=self.code_version, mode=mode, status="running", counts={})
@@ -405,17 +408,18 @@ class Importer:
                                         "review", list(open_items), norm["family"]))
                 continue
             fields, why_not = verification(row)
-            if mode == "publish" and why_not:
+            if mode == "publish" and why_not and require_check:
                 sr.match_status = status
                 outcomes.append(Outcome(row.manifest_id, norm["name"], norm["house"], norm["segment"], "unverified",
                                         family=norm["family"], unverified=why_not))
                 continue
             if mode == "publish":
                 perfume = self.publish(ds, rec, norm, matched_id)
-                self.verify(perfume, norm, row, fields)
+                if not why_not:
+                    self.verify(perfume, norm, row, fields)
                 sr.match_status, sr.matched_entity_id = "published", perfume.id
                 outcomes.append(Outcome(row.manifest_id, norm["name"], norm["house"], norm["segment"], "published",
-                                        family=norm["family"]))
+                                        family=norm["family"], unverified=why_not))
             else:
                 sr.match_status = status
                 outcomes.append(Outcome(row.manifest_id, norm["name"], norm["house"], norm["segment"], status,
@@ -423,6 +427,8 @@ class Importer:
         counts: dict[str, int] = {}
         for o in outcomes:
             counts[o.status] = counts.get(o.status, 0) + 1
+        if mode == "publish" and not require_check:
+            counts["published_unchecked"] = sum(1 for o in outcomes if o.status == "published" and o.unverified)
         run.counts, run.status, run.finished_at = counts, "succeeded", _now()
         self.db.flush()
         return run, outcomes
