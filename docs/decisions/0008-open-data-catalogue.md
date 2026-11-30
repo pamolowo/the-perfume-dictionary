@@ -20,10 +20,15 @@ machine-predicted values.
 5. Every published fact has a `fact_sources` row (source, URL, retrieval date); the site shows the licence credit and
    the per-fact sources. Accords are derived from the cited pyramid and labelled `derived`.
 6. Scento's 14 families are mapped to our 8 (table in `app/catalogue_import/normalise.py`). No Scento family maps to
-   Chypre or Fougère — open question for the owner.
-7. "Inspired by" / "dupe" relations are rejected by a database check constraint (ADR 0006).
+   Chypre or Fougère; the owner keeps all 8 families (2026-11-30) and those two are filled by hand-researched records.
+7. **A person checks every record against the perfume house's own page before it is published** (owner decision,
+   2026-11-30). The manifest records the page, the facts confirmed, who and when; publish refuses unchecked rows and
+   pages that are not the house's own. Confirmed facts get a second, verified citation.
+8. Owner segment decisions override the source's house type where they differ: Amouage is Middle Eastern.
+9. "Inspired by" / "dupe" relations are rejected by a database check constraint (ADR 0006).
 
 **Consequences.** Designer, niche and Middle Eastern targets can be met from one CC BY source (609 / 546 / 324
 candidates). Affordable houses are thin (≈29 candidates; none from Zara, Bath & Body Works, The Body Shop) and need
-hand research via `ManualCsv`. Launch years and perfumers are sparse (5 %) because Scento fills them only when
+hand research via `ManualCsv` (approved by the owner, 2026-11-30), each record cited to the house's own page.
+Publishing pace is set by how fast a person can check records, by design. Launch years and perfumers are sparse (5 %) because Scento fills them only when
 verified; we show them only where cited.

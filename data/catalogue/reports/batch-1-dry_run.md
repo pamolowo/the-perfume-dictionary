@@ -1,6 +1,6 @@
 # Import report — batch 1 (dry run)
 
-- Run `c38cac02-0ee6-4adb-a405-8f23487307c3`, 2026-11-29 21:08 UTC, code `01f79a7`
+- Run `113b6855-c351-4d18-8502-5898c605fdaf`, 2026-11-30 21:58 UTC, code `355ffb0`
 - Source: Scento Perfume Database, CC BY 4.0, commit `086769ecf1ad`, snapshot 2026-10-29, dataset checksum `f3f9da3a203a76fc…`
 - Attribution required: Scento — https://www.scento.com/perfume-database
 
@@ -16,8 +16,8 @@
 | Segment | Records | Target |
 | --- | --- | --- |
 | designer | 33 | 250 |
-| niche | 27 | 200 |
-| middle_eastern | 27 | 200 |
+| niche | 26 | 200 |
+| middle_eastern | 28 | 200 |
 | affordable | 13 | 100 |
 
 ## By family
@@ -34,6 +34,12 @@
 ## Review queue
 
 Nothing waiting for review.
+
+## Checked against the house's own page
+
+Required before publishing (owner decision, 2026-11-30). Checked: **0** of 100.
+
+- 100 × not yet checked against the house's page
 
 ## Quality checks
 

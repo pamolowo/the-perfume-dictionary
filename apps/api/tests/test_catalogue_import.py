@@ -18,6 +18,7 @@ from app.catalogue_import.adapters import ManualCsv, ScentoDataset
 from app.catalogue_import.pipeline import Importer, ManifestRow
 from app.catalogue_import.report import duplicates, render, uncited_published
 from app.catalogue_import.sources import ChecksumMismatch, load_lock, materialise
+from app.models import DataSource, FactSource, Perfume
 
 PERFUME_COLS = ["id", "name", "house_id", "house", "year", "perfumers", "concentration", "family", "secondary_family",
                 "character", "seasons", "times_of_day", "top_notes", "heart_notes", "base_notes", "notes",
@@ -77,9 +78,14 @@ def write_dataset(directory: Path, perfumes=PERFUMES) -> Path:
     return lock
 
 
-def rows(*specs, batch="1", status="approved") -> list[ManifestRow]:
+CHECKED = {"brand_page_url": "https://www.maison-exemplaire.example/parfums/rose-noir", "verified_by": "tester",
+           "verified_on": "2026-11-01", "verified_fields": "name,concentration,notes"}
+
+
+def rows(*specs, batch="1", status="approved", checked=True, **override) -> list[ManifestRow]:
+    extra = {**(CHECKED if checked else {}), **override}
     return [ManifestRow(manifest_id=f"M{i:04d}", segment=seg, brand="", perfume="", concentration="", priority="1",
-                        batch=batch, scento_id=sid, status=status) for i, (sid, seg) in enumerate(specs, 1)]
+                        batch=batch, scento_id=sid, status=status, **extra) for i, (sid, seg) in enumerate(specs, 1)]
 
 
 @pytest.fixture
@@ -251,7 +257,8 @@ def test_perfume_detail_exposes_sources_and_licence(db, importer):
     d = perfume_detail_dict(db.scalar(select(Perfume).where(Perfume.name == "Rose Noir")), db)
     fields = {s["field"] for s in d["sources"]}
     assert {"name", "brand", "notes.top", "notes.heart", "notes.base", "release_year", "perfumers"} <= fields
-    assert all(s["source_url"] == "https://example.test/p/rose-noir" for s in d["sources"])
+    assert {s["source_url"] for s in d["sources"]} == {"https://example.test/p/rose-noir", CHECKED["brand_page_url"]}
+    assert {s["source"] for s in d["sources"]} == {"Synthetic Scento-shaped fixture", "The perfume house's own website"}
     assert d["data_source"].attribution_text == "Fixture — https://example.test"
     assert d["accords"] and {a["method"] for a in d["accords"]} == {"derived"}
 
@@ -262,3 +269,74 @@ def test_report_states_checks_and_attribution(db, importer):
     assert "Attribution required: Fixture" in report
     assert "missing a citation for a required fact: **0**" in report
     assert "unmapped_concentration" in report
+
+
+# ── checked against the house's own page before publishing (owner decision, 2026-11-30) ─────────────────────────
+def test_an_unchecked_row_is_not_published(db, importer):
+    _, out = importer.run(rows(("rose-noir", "designer"), checked=False), "1", "publish")
+    assert out[0].status == "unverified" and "not yet checked" in out[0].unverified
+    assert db.scalar(select(func.count()).select_from(Perfume).where(Perfume.name == "Rose Noir")) == 0
+
+
+@pytest.mark.parametrize("override, why", [
+    ({"brand_page_url": "http://www.maison-exemplaire.example/x"}, "https"),
+    ({"brand_page_url": "https://www.scento.com/perfume/rose-noir"}, "not the house's own page"),
+    ({"brand_page_url": "https://www.fragrantica.com/perfume/x"}, "not the house's own page"),
+    ({"verified_by": ""}, "verified_by"),
+    ({"verified_on": "yesterday"}, "YYYY-MM-DD"),
+    ({"verified_on": "2999-01-01"}, "future"),
+    ({"verified_fields": "concentration,notes"}, "must include name"),
+    ({"verified_fields": "name,smell"}, "unknown"),
+])
+def test_an_invalid_check_blocks_publishing(db, importer, override, why):
+    _, out = importer.run(rows(("rose-noir", "designer"), **override), "1", "publish")
+    assert out[0].status == "unverified" and why in out[0].unverified
+
+
+def test_a_checked_row_is_cited_to_the_house_page_with_who_and_when(db, importer):
+    importer.run(rows(("rose-noir", "designer")), "1", "publish")
+    p = db.scalar(select(Perfume).where(Perfume.name == "Rose Noir"))
+    assert p.last_verified_at.date().isoformat() == "2026-11-01"
+    hp = db.scalar(select(DataSource).where(DataSource.slug == "house_pages"))
+    facts = db.scalars(select(FactSource).where(FactSource.data_source_id == hp.id,
+                                                FactSource.entity_id == p.id)).all()
+    assert {f.field for f in facts} == {"name", "concentration", "notes.top", "notes.heart", "notes.base"}
+    assert all(f.verified_by == "tester" and f.verified_at and f.source_url == CHECKED["brand_page_url"]
+               for f in facts)
+    # the open-data citation stays alongside it
+    assert db.scalar(select(func.count()).select_from(FactSource).where(
+        FactSource.entity_id == p.id, FactSource.field == "name")) == 2
+
+
+def test_only_the_facts_the_page_showed_are_marked_checked(db, importer):
+    importer.run(rows(("rose-noir", "designer"), verified_fields="name"), "1", "publish")
+    hp = db.scalar(select(DataSource).where(DataSource.slug == "house_pages"))
+    assert db.scalars(select(FactSource.field).where(FactSource.data_source_id == hp.id)).all() == ["name"]
+
+
+def test_dry_run_reports_what_is_left_to_check(db, importer):
+    run, out = importer.run(rows(("rose-noir", "designer"), checked=False), "1", "dry_run")
+    assert out[0].status == "new" and out[0].unverified and not out[0].reasons
+    assert "Checked: **0** of 1" in render(db, run, importer.src, out)
+
+
+def test_verify_command_records_the_check_in_the_manifest(tmp_path):
+    from app.catalogue_import.__main__ import main
+
+    path = tmp_path / "manifest.csv"
+    M.write([{"manifest_id": "M0001", "segment": "designer", "brand": "Maison Exemplaire", "perfume": "Rose Noir",
+              "batch": "1", "scento_id": "rose-noir", "status": "approved"}], path)
+    assert main(["verify", "M0001", "--url", "https://www.scento.com/x", "--by", "me", "--manifest", str(path)]) == 2
+    assert M.read(path)[0]["verified_by"] == ""
+    assert main(["verify", "M0001", "--url", CHECKED["brand_page_url"], "--by", "me", "--on", "2026-11-02",
+                 "--manifest", str(path)]) == 0
+    row = M.read(path)[0]
+    assert (row["verified_by"], row["verified_on"]) == ("me", "2026-11-02")
+    assert row["verified_fields"] == "name,concentration,notes.top,notes.heart,notes.base"
+
+
+def test_amouage_counts_as_middle_eastern():
+    from app.catalogue_import.adapters import Catalogue
+
+    cat = Catalogue(perfumes={}, houses={"amouage": {"type": "niche"}}, materials={}, material_by_name={})
+    assert M.segment_of(cat, "amouage") == "middle_eastern"

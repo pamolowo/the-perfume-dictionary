@@ -19,6 +19,7 @@ from sqlalchemy.orm import Session
 
 from app.catalogue_import import normalise as N
 from app.catalogue_import.adapters import Catalogue, RawRecord
+from app.catalogue_import.manifest import verification
 from app.catalogue_import.sources import PinnedSource
 from app.core.text import slugify
 from app.models import (
@@ -63,6 +64,11 @@ class ManifestRow:
     scento_id: str
     status: str
     notes: str = ""
+    brand_page_url: str = ""
+    verified_fields: str = ""
+    verified_by: str = ""
+    verified_on: str = ""
+    verification_note: str = ""
 
     @classmethod
     def read(cls, path: Path) -> list["ManifestRow"]:
@@ -76,9 +82,10 @@ class Outcome:
     name: str
     house: str
     segment: str
-    status: str  # new | matched | review | published | rejected | missing
+    status: str  # new | matched | review | unverified | published | missing
     reasons: list[str] = field(default_factory=list)
     family: str | None = None
+    unverified: str | None = None  # why the row may not be published yet (house-page check), if it may not
 
 
 def _hash(payload: dict) -> str:
@@ -114,6 +121,18 @@ class Importer:
         ds.terms_checked_at = datetime.combine(date.fromisoformat(self.src.terms_checked_at), datetime.min.time(),
                                                tzinfo=UTC)
         self.db.flush()
+        return ds
+
+    def house_pages_source(self) -> DataSource:
+        """Citations for facts a person confirmed on the perfume house's own website."""
+        ds = self.db.scalar(select(DataSource).where(DataSource.slug == "house_pages"))
+        if ds is None:
+            ds = DataSource(slug="house_pages", name="The perfume house's own website", access_method="manual",
+                            licence="Facts checked by a person against the page linked; no text, images or prices "
+                                    "copied from it.",
+                            redistribution_allowed=True, is_synthetic=False)
+            self.db.add(ds)
+            self.db.flush()
         return ds
 
     # ── stage + normalise + match ───────────────────────────────────────────────────────────────────────────────
@@ -328,6 +347,28 @@ class Importer:
         self.db.flush()
         return perfume
 
+    def verify(self, perfume: Perfume, norm: dict, row: ManifestRow, fields: list[str]) -> None:
+        """Record that a person confirmed these facts on the house's page (citation + who + when)."""
+        hp = self.house_pages_source()
+        when = datetime.combine(date.fromisoformat(row.verified_on.strip()), datetime.min.time(), tzinfo=UTC)
+        present = {"name": True, "brand": True, "concentration": norm["concentration"], "release_year": norm["year"],
+                   "perfumers": norm["perfumers"], **{f"notes.{p}": norm["pyramid"][p] for p in POSITIONS}}
+        for fld in fields:
+            if not present.get(fld):
+                continue
+            entity_type, entity_id, f = ("brand", perfume.brand_id, "name") if fld == "brand" else (
+                "perfume", perfume.id, fld)
+            fs = self.db.scalar(select(FactSource).where(
+                FactSource.entity_type == entity_type, FactSource.entity_id == entity_id, FactSource.field == f,
+                FactSource.data_source_id == hp.id))
+            if fs is None:
+                fs = FactSource(entity_type=entity_type, entity_id=entity_id, field=f, data_source_id=hp.id)
+                self.db.add(fs)
+            fs.source_url, fs.retrieved_at, fs.verified_at = row.brand_page_url.strip(), when, when
+            fs.verified_by, fs.note = row.verified_by.strip(), (row.verification_note or None)
+        perfume.last_verified_at = when
+        self.db.flush()
+
     # ── one run ─────────────────────────────────────────────────────────────────────────────────────────────────
     def run(self, rows: list[ManifestRow], batch: str, mode: str) -> tuple[ImportRun, list[Outcome]]:
         ds = self.ensure_reference()
@@ -363,15 +404,22 @@ class Importer:
                 outcomes.append(Outcome(row.manifest_id, norm["name"], norm["house"] or "?", norm["segment"] or "?",
                                         "review", list(open_items), norm["family"]))
                 continue
+            fields, why_not = verification(row)
+            if mode == "publish" and why_not:
+                sr.match_status = status
+                outcomes.append(Outcome(row.manifest_id, norm["name"], norm["house"], norm["segment"], "unverified",
+                                        family=norm["family"], unverified=why_not))
+                continue
             if mode == "publish":
                 perfume = self.publish(ds, rec, norm, matched_id)
+                self.verify(perfume, norm, row, fields)
                 sr.match_status, sr.matched_entity_id = "published", perfume.id
                 outcomes.append(Outcome(row.manifest_id, norm["name"], norm["house"], norm["segment"], "published",
                                         family=norm["family"]))
             else:
                 sr.match_status = status
                 outcomes.append(Outcome(row.manifest_id, norm["name"], norm["house"], norm["segment"], status,
-                                        family=norm["family"]))
+                                        family=norm["family"], unverified=why_not))
         counts: dict[str, int] = {}
         for o in outcomes:
             counts[o.status] = counts.get(o.status, 0) + 1

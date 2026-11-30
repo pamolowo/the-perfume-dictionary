@@ -2,6 +2,8 @@
 
   python -m app.catalogue_import run --batch 1                 # dry run: stage, match, report; catalogue untouched
   python -m app.catalogue_import run --batch 1 --publish       # publish approved, review-free records
+  python -m app.catalogue_import checklist --batch 1           # what to check on each house's page
+  python -m app.catalogue_import verify M0001 --url https://... --by "name" [--fields name,concentration,notes]
   python -m app.catalogue_import review                        # list open review items
   python -m app.catalogue_import review --decide <id> approve|reject --by "name"
 """
@@ -13,6 +15,7 @@ from pathlib import Path
 
 from sqlalchemy import select
 
+from app.catalogue_import import manifest as M
 from app.catalogue_import.adapters import ScentoDataset
 from app.catalogue_import.pipeline import Importer, ManifestRow
 from app.catalogue_import.report import render
@@ -68,6 +71,52 @@ def cmd_review(args) -> int:
     return 0
 
 
+def cmd_verify(args) -> int:
+    path = Path(args.manifest)
+    rows = M.read(path)
+    row = next((r for r in rows if r["manifest_id"] == args.manifest_id), None)
+    if row is None:
+        print(f"{args.manifest_id} is not in {path}")
+        return 2
+    row.update(brand_page_url=args.url, verified_fields=",".join(M.expand_fields(args.fields)),
+               verified_by=args.by, verified_on=args.on or datetime.now(UTC).date().isoformat(),
+               verification_note=args.note or "")
+    fields, why_not = M.verification(ManifestRow(**{k: row[k] for k in ManifestRow.__dataclass_fields__}))
+    if why_not:
+        print(f"not recorded: {why_not}")
+        return 2
+    M.write(rows, path)
+    print(f"{args.manifest_id} {row['brand']} {row['perfume']}: checked {', '.join(fields)} on {row['verified_on']}")
+    return 0
+
+
+def cmd_checklist(args) -> int:
+    src = load_lock("scento")
+    cat = ScentoDataset(materialise(src, Path(args.dataset_dir) if args.dataset_dir else None)).load()
+    rows = [r for r in ManifestRow.read(Path(args.manifest)) if r.batch == str(args.batch)
+            and r.status == "approved" and M.verification(r)[1]]
+    out = [f"# Batch {args.batch} — check against each house's own page ({len(rows)} to do)", "",
+           "For each perfume, find it on the house's own website. Confirm the name and concentration, and the notes "
+           "if the page lists them. Record only what the page shows:", "",
+           "```bash", "make catalogue-verify id=M0001 url=https://<the perfume on the house's site> by=<your name>",
+           "make catalogue-verify id=M0002 url=https://... by=<your name> fields=name,concentration",
+           "```", "",
+           "Only list in `fields` what the page actually shows (name, concentration, notes, release_year, perfumers). "
+           "If the page contradicts the record (other notes or concentration, or the perfume isn't there), don't "
+           "verify it: change the row's status to `rejected` in `data/catalogue/manifest.csv`, or tell Claude.", ""]
+    for r in rows:
+        p = cat.perfumes[r.scento_id].payload if r.scento_id in cat.perfumes else {}
+        out += [f"## {r.manifest_id} — {r.brand}, {r.perfume} ({r.concentration or 'concentration not recorded'})",
+                "", f"- Top: {p.get('top_notes', '—')}", f"- Heart: {p.get('heart_notes', '—')}",
+                f"- Base: {p.get('base_notes', '—')}", f"- Scento record: {p.get('url', '—')}", ""]
+    text = "\n".join(out)
+    target = Path(args.out or DATA_DIR / "reports" / f"batch-{args.batch}-checklist.md")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text)
+    print(f"{len(rows)} to check → {target}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m app.catalogue_import")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -80,8 +129,21 @@ def main(argv: list[str] | None = None) -> int:
     v = sub.add_parser("review")
     v.add_argument("--decide", nargs=2, metavar=("ID", "VERDICT"))
     v.add_argument("--by")
+    c = sub.add_parser("checklist")
+    c.add_argument("--batch", required=True)
+    c.add_argument("--manifest", default=str(DATA_DIR / "manifest.csv"))
+    c.add_argument("--dataset-dir")
+    c.add_argument("--out")
+    f = sub.add_parser("verify")
+    f.add_argument("manifest_id")
+    f.add_argument("--url", required=True, help="https link to the perfume on the house's own website")
+    f.add_argument("--by", required=True)
+    f.add_argument("--fields", default="name,concentration,notes", help="facts the page confirms")
+    f.add_argument("--on", help="date checked, YYYY-MM-DD (default today)")
+    f.add_argument("--note")
+    f.add_argument("--manifest", default=str(DATA_DIR / "manifest.csv"))
     args = p.parse_args(argv)
-    return cmd_run(args) if args.cmd == "run" else cmd_review(args)
+    return {"run": cmd_run, "review": cmd_review, "checklist": cmd_checklist, "verify": cmd_verify}[args.cmd](args)
 
 
 if __name__ == "__main__":

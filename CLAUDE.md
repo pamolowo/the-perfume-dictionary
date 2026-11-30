@@ -41,7 +41,8 @@ Terraform; Prometheus/Grafana/Loki/OpenTelemetry; pytest, Vitest, Playwright.
 23. Search engines index nothing unless ALLOW_INDEXING=true (production with real data only); fictional
     records are always noindex and never in the sitemap.
 24. Real catalogue data enters only through `python -m app.catalogue_import` from a source with a completed
-    checklist in `docs/licences/`, for manifest rows the owner approved. Never hand-insert real records; never
+    checklist in `docs/licences/`, for manifest rows the owner approved and a person checked against the
+    perfume house's own page. Claude never fills in `verified_by`. Never hand-insert real records; never
     fabricate a fact; every published fact gets a `fact_sources` row.
 25. No paid infrastructure without owner approval (ADR 0007). Vercel Hobby is non-commercial: leave it before
     adding affiliate links, ads or other monetisation.

@@ -76,6 +76,15 @@ def render(db: Session, run: ImportRun, src: PinnedSource, outcomes: list[Outcom
         lines += [f"- {o.manifest_id} {o.name} ({o.house}): {', '.join(o.reasons)}" for o in outcomes if o.reasons]
     else:
         lines.append("Nothing waiting for review.")
+    pending = [o for o in outcomes if o.unverified]
+    checkable = [o for o in outcomes if o.status not in ("review", "missing")]
+    lines += ["", "## Checked against the house's own page", "",
+              f"Required before publishing (owner decision, 2026-11-30). Checked: **{len(checkable) - len(pending)}** "
+              f"of {len(checkable)}.", ""]
+    why = Counter(o.unverified for o in pending)
+    lines += [f"- {n} × {w}" for w, n in why.most_common()]
+    lines += [f"  - {o.manifest_id} {o.name} ({o.house})" for o in pending
+              if o.unverified != "not yet checked against the house's page"][:40]
     uncited = uncited_published(db, src.key)
     lines += ["", "## Quality checks", "",
               f"- Published perfumes missing a citation for a required fact: **{len(uncited)}** (must be 0)",

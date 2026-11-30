@@ -1,101 +1,101 @@
-manifest_id,segment,brand,perfume,concentration,priority,batch,wikidata_qid,scento_id,brand_url,status,notes
-M0001,designer,Yves Saint Laurent,Libre,edp,1,1,,ysl-libre,https://www.scento.com/brand/yves-saint-laurent,proposed,popularity_rank 2
-M0002,designer,Viktor&Rolf,Flowerbomb,edp,1,1,,viktor-rolf-flowerbomb,https://www.scento.com/brand/viktor-and-rolf,proposed,popularity_rank 42
-M0003,designer,Maison Margiela Fragrances,Replica By the Fireplace,edt,1,1,,maison-margiela-replica-by-the-fireplace,https://www.scento.com/brand/maison-margiela,proposed,popularity_rank 55
-M0004,designer,Versace,Dylan Blue,edt,1,1,,versace-dylan-blue,https://www.scento.com/brand/versace,proposed,popularity_rank 59
-M0005,designer,Lancôme,Idôle,edp,1,1,,lancome-idole,https://www.scento.com/brand/lancome,proposed,popularity_rank 66
-M0006,designer,Yves Saint Laurent,La Nuit de L'Homme,edp,1,1,,ysl-la-nuit-de-lhomme,https://www.scento.com/brand/yves-saint-laurent,proposed,popularity_rank 68
-M0007,designer,Carolina Herrera,212 VIP,edp,1,1,,carolina-herrera-212-vip,https://www.scento.com/brand/carolina-herrera,proposed,popularity_rank 78
-M0008,designer,Givenchy,Gentleman,edp,1,1,,givenchy-gentleman,https://www.scento.com/brand/givenchy,proposed,popularity_rank 85
-M0009,designer,Chloé,Nomade,edp,1,1,,chloe-nomade,https://www.scento.com/brand/chloe,proposed,popularity_rank 91
-M0010,designer,Gucci,Bloom,edp,1,1,,gucci-bloom,https://www.scento.com/brand/gucci,proposed,popularity_rank 93
-M0011,designer,Burberry,Her,edp,1,1,,burberry-her,https://www.scento.com/brand/burberry,proposed,popularity_rank 106
-M0012,designer,Yves Saint Laurent,Mon Paris,edp,1,1,,ysl-mon-paris,https://www.scento.com/brand/yves-saint-laurent,proposed,popularity_rank 110
-M0013,designer,Viktor&Rolf,Bonbon,edp,1,1,,viktor-rolf-bonbon,https://www.scento.com/brand/viktor-and-rolf,proposed,popularity_rank 120
-M0014,designer,Givenchy,L'Interdit,edp,1,1,,givenchy-linterdit,https://www.scento.com/brand/givenchy,proposed,popularity_rank 131
-M0015,designer,Gucci,Guilty,edp,1,1,,gucci-guilty,https://www.scento.com/brand/gucci,proposed,popularity_rank 142
-M0016,designer,Maison Margiela Fragrances,Replica Lazy Sunday Morning,edt,1,1,,maison-margiela-replica-lazy-sunday-morning,https://www.scento.com/brand/maison-margiela,proposed,popularity_rank 143
-M0017,designer,Prada,Luna Rossa Ocean,edp,1,1,,prada-luna-rossa-ocean,https://www.scento.com/brand/prada,proposed,popularity_rank 145
-M0018,designer,Bvlgari,Aqva Pour Homme,edt,1,1,,bvlgari-aqva-pour-homme,https://www.scento.com/brand/bvlgari,proposed,popularity_rank 146
-M0019,designer,Hugo Boss,Boss Bottled,edp,1,1,,hugo-boss-boss-bottled,https://www.scento.com/brand/hugo-boss,proposed,popularity_rank 147
-M0020,designer,Versace,Pour Homme,edt,1,1,,versace-pour-homme,https://www.scento.com/brand/versace,proposed,popularity_rank 149
-M0021,designer,Dior,Poison,edt,1,1,,dior-poison,https://www.scento.com/brand/dior,proposed,popularity_rank 152
-M0022,designer,Montblanc,Explorer,edp,1,1,,montblanc-explorer,https://www.scento.com/brand/montblanc,proposed,popularity_rank 155
-M0023,designer,Ralph Lauren,Polo Blue,edp,1,1,,ralph-lauren-polo-blue,https://www.scento.com/brand/ralph-lauren,proposed,popularity_rank 167
-M0024,designer,Tom Ford,Neroli Portofino,edp,1,1,,tom-ford-neroli-portofino,https://www.scento.com/brand/tom-ford,proposed,popularity_rank 173
-M0025,designer,Carolina Herrera,CH,edt,1,1,,carolina-herrera-ch,https://www.scento.com/brand/carolina-herrera,proposed,popularity_rank 176
-M0026,designer,Issey Miyake,L'Eau d'Issey Pour Homme,edt,1,1,,issey-miyake-leau-dissey-pour-homme,https://www.scento.com/brand/issey-miyake,proposed,popularity_rank 179
-M0027,designer,Kenzo,Kenzo Homme,edp,1,1,,kenzo-kenzo-homme,https://www.scento.com/perfume-database/houses/kenzo,proposed,popularity_rank 183
-M0028,designer,Moschino,Toy Boy,edp,1,1,,moschino-toy-boy,https://www.scento.com/brand/moschino,proposed,popularity_rank 185
-M0029,designer,Rabanne,Olympéa,edp,1,1,,rabanne-olympea,https://www.scento.com/brand/rabanne,proposed,popularity_rank 186
-M0030,designer,Nina Ricci,L'Air du Temps,edp,1,1,,nina-ricci-lair-du-temps,https://www.scento.com/perfume-database/houses/nina-ricci,proposed,popularity_rank 192
-M0031,designer,Kayali,Utopia Vanilla Coco 21,edp,1,1,,kayali-utopia-vanilla-coco-21,https://www.scento.com/brand/kayali,proposed,popularity_rank 197
-M0032,designer,Roberto Cavalli,Paradiso,edp,1,1,,roberto-cavalli-paradiso,https://www.scento.com/perfume-database/houses/roberto-cavalli,proposed,popularity_rank 198
-M0033,designer,Davidoff,Cool Water Woman,edt,1,1,,davidoff-cool-water-woman,https://www.scento.com/brand/davidoff,proposed,popularity_rank 199
-M0034,niche,Guerlain,Shalimar,edp,1,1,,guerlain-shalimar,https://www.scento.com/brand/guerlain,proposed,popularity_rank 3
-M0035,niche,Creed,Aventus,edp,1,1,,creed-aventus,https://www.scento.com/brand/creed,proposed,popularity_rank 5
-M0036,niche,Maison Francis Kurkdjian,Baccarat Rouge 540,edp,1,1,,mfk-baccarat-rouge-540,https://www.scento.com/brand/maison-francis-kurkdjian,proposed,popularity_rank 6
-M0037,niche,Byredo,Gypsy Water,edp,1,1,,byredo-gypsy-water,https://www.scento.com/brand/byredo,proposed,popularity_rank 8
-M0038,niche,Parfums de Marly,Layton,edp,1,1,,parfums-de-marly-layton,https://www.scento.com/brand/parfums-de-marly,proposed,popularity_rank 9
-M0039,niche,Kilian Paris,Angels' Share,edp,1,1,,kilian-angels-share,https://www.scento.com/brand/by-kilian,proposed,popularity_rank 13
-M0040,niche,Guerlain,Mitsouko,edp,1,1,,guerlain-mitsouko,https://www.scento.com/brand/guerlain,proposed,popularity_rank 16
-M0041,niche,Frédéric Malle,Portrait of a Lady,edp,1,1,,frederic-malle-portrait-of-a-lady,https://www.scento.com/brand/frederic-malle,proposed,popularity_rank 17
-M0042,niche,Creed,Silver Mountain Water,edp,1,1,,creed-silver-mountain-water,https://www.scento.com/brand/creed,proposed,popularity_rank 19
-M0043,niche,Jo Malone London,English Pear & Freesia,,1,1,,jo-malone-english-pear-and-freesia,https://www.scento.com/brand/jo-malone-london,proposed,popularity_rank 21
-M0044,niche,Maison Francis Kurkdjian,Aqua Universalis,edt,1,1,,mfk-aqua-universalis,https://www.scento.com/brand/maison-francis-kurkdjian,proposed,popularity_rank 22
-M0045,niche,Byredo,Bal d'Afrique,edp,1,1,,byredo-bal-dafrique,https://www.scento.com/brand/byredo,proposed,popularity_rank 26
-M0046,niche,Parfums de Marly,Delina,edp,1,1,,parfums-de-marly-delina,https://www.scento.com/brand/parfums-de-marly,proposed,popularity_rank 27
-M0047,niche,Kilian Paris,"Love, Don't Be Shy",,1,1,,kilian-love-dont-be-shy,https://www.scento.com/brand/by-kilian,proposed,popularity_rank 34
-M0048,niche,Amouage,Reflection Man,,1,1,,amouage-reflection-man,https://www.scento.com/brand/amouage,proposed,popularity_rank 37
-M0049,niche,Frédéric Malle,Musc Ravageur,edp,1,1,,frederic-malle-musc-ravageur,https://www.scento.com/brand/frederic-malle,proposed,popularity_rank 40
-M0050,niche,Creed,Green Irish Tweed,edp,1,1,,creed-green-irish-tweed,https://www.scento.com/brand/creed,proposed,popularity_rank 44
-M0051,niche,Jo Malone London,Wood Sage & Sea Salt,,1,1,,jo-malone-wood-sage-and-sea-salt,https://www.scento.com/brand/jo-malone-london,proposed,popularity_rank 46
-M0052,niche,Maison Francis Kurkdjian,Grand Soir,edp,1,1,,mfk-grand-soir,https://www.scento.com/brand/maison-francis-kurkdjian,proposed,popularity_rank 47
-M0053,niche,Byredo,Mojave Ghost,edp,1,1,,byredo-mojave-ghost,https://www.scento.com/brand/byredo,proposed,popularity_rank 53
-M0054,niche,Parfums de Marly,Pegasus,edp,1,1,,parfums-de-marly-pegasus,https://www.scento.com/brand/parfums-de-marly,proposed,popularity_rank 56
-M0055,niche,Montale,Arabians Tonka,edp,1,1,,montale-arabians-tonka,https://www.scento.com/brand/montale,proposed,popularity_rank 58
-M0056,niche,Mancera,Cedrat Boise,,1,1,,mancera-cedrat-boise,https://www.scento.com/brand/mancera,proposed,popularity_rank 63
-M0057,niche,Kilian Paris,Good Girl Gone Bad,,1,1,,kilian-good-girl-gone-bad,https://www.scento.com/brand/by-kilian,proposed,popularity_rank 65
-M0058,niche,Nishane,Hacivat,extrait,1,1,,nishane-hacivat,https://www.scento.com/brand/nishane,proposed,popularity_rank 67
-M0059,niche,Guerlain,Jicky,edp,1,1,,guerlain-jicky,https://www.scento.com/brand/guerlain,proposed,popularity_rank 70
-M0060,niche,Tiziana Terenzi,Kirke,extrait,1,1,,tiziana-terenzi-kirke,https://www.scento.com/brand/tiziana-terenzi,proposed,popularity_rank 72
-M0061,middle_eastern,Lattafa,Khamrah,,1,1,,lattafa-khamrah,https://www.scento.com/brand/lattafa,proposed,popularity_rank 74
-M0062,middle_eastern,Armaf,Club de Nuit Intense Man,edp,1,1,,armaf-club-de-nuit-intense-man,https://www.scento.com/brand/armaf,proposed,popularity_rank 77
-M0063,middle_eastern,Afnan,9 PM Night Out,,1,1,,afnan-9pm,https://www.scento.com/brand/afnan,proposed,popularity_rank 81
-M0064,middle_eastern,Lattafa,Yara,,1,1,,lattafa-yara,https://www.scento.com/brand/lattafa,proposed,popularity_rank 118
-M0065,middle_eastern,Lattafa,Asad,,1,1,,lattafa-asad,https://www.scento.com/brand/lattafa,proposed,popularity_rank 171
-M0066,middle_eastern,Armaf,Club de Nuit Milestone,edp,1,1,,armaf-club-de-nuit-milestone,https://www.scento.com/brand/armaf,proposed,popularity_rank 175
-M0067,middle_eastern,Afnan,9 PM Elixir,edp,1,1,,afnan-9pm-elixir,https://www.scento.com/brand/afnan,proposed,popularity_rank 181
-M0068,middle_eastern,Lattafa,Fakhar Black,edp,2,1,,lattafa-fakhar-black,https://www.scento.com/brand/lattafa,proposed,popularity_rank 234
-M0069,middle_eastern,Armaf,Club de Nuit Iconic,extrait,2,1,,armaf-club-de-nuit-iconic,https://www.scento.com/brand/armaf,proposed,popularity_rank 239
-M0070,middle_eastern,Afnan,Supremacy Not Only Intense,,2,1,,afnan-supremacy-not-only-intense,https://www.scento.com/brand/afnan,proposed,popularity_rank 246
-M0071,middle_eastern,Lattafa,Fakhar Rose,edp,2,1,,lattafa-fakhar-rose,https://www.scento.com/brand/lattafa,proposed,popularity_rank 307
-M0072,middle_eastern,Armaf,Club de Nuit Precieux,,2,1,,armaf-club-de-nuit-precieux,https://www.scento.com/brand/armaf,proposed,popularity_rank 313
-M0073,middle_eastern,Afnan,Supremacy Silver,,2,1,,afnan-supremacy-silver,https://www.scento.com/brand/afnan,proposed,popularity_rank 321
-M0074,middle_eastern,Lattafa,Khamrah Qahwa,,2,1,,lattafa-khamrah-qahwa,https://www.scento.com/brand/lattafa,proposed,popularity_rank 389
-M0075,middle_eastern,Armaf,Odyssey Mega,edp,2,1,,armaf-odyssey-mega,https://www.scento.com/brand/armaf,proposed,popularity_rank 396
-M0076,middle_eastern,Afnan,Supremacy Incense,,2,1,,afnan-supremacy-incense,https://www.scento.com/brand/afnan,proposed,popularity_rank 405
-M0077,middle_eastern,Armaf,Odyssey Aoud,edp,2,1,,armaf-odyssey-aoud,https://www.scento.com/brand/armaf,proposed,popularity_rank 488
-M0078,middle_eastern,Afnan,Turathi Blue,edp,2,1,,afnan-turathi-blue,https://www.scento.com/brand/afnan,proposed,popularity_rank 498
-M0079,middle_eastern,Rasasi,Hawas for Him,edp,2,1,,rasasi-hawas-for-him,https://www.scento.com/perfume-database/houses/rasasi,proposed,popularity_rank 675
-M0080,middle_eastern,Swiss Arabian,Shaghaf Oud,,2,1,,swiss-arabian-shaghaf-oud,https://www.scento.com/brand/swiss-arabian,proposed,popularity_rank 700
-M0081,middle_eastern,Al Haramain,Amber Oud Gold Edition,edp,2,1,,al-haramain-amber-oud-gold-edition,https://www.scento.com/brand/al-haramain,proposed,popularity_rank 714
-M0082,middle_eastern,Orientica,Amber Rouge,edp,2,1,,orientica-amber-rouge,https://www.scento.com/perfume-database/houses/orientica,proposed,popularity_rank 751
-M0083,middle_eastern,Rasasi,Hawas Ice,edp,2,1,,rasasi-hawas-ice,https://www.scento.com/perfume-database/houses/rasasi,proposed,popularity_rank 787
-M0084,middle_eastern,Ajmal,Evoke,edp,2,1,,ajmal-evoke,https://www.scento.com/perfume-database/houses/ajmal,proposed,popularity_rank 790
-M0085,middle_eastern,Swiss Arabian,Layali,,2,1,,swiss-arabian-layali,https://www.scento.com/brand/swiss-arabian,proposed,popularity_rank 814
-M0086,middle_eastern,Arabian Oud,Madawi,edp,2,1,,arabian-oud-madawi,https://www.scento.com/perfume-database/houses/arabian-oud,proposed,popularity_rank 817
-M0087,middle_eastern,Rasasi,La Yuqawam,edp,2,1,,rasasi-la-yuqawam,https://www.scento.com/perfume-database/houses/rasasi,proposed,popularity_rank 908
-M0088,affordable,Lacoste,L.12.12 Rouge,edt,2,1,,lacoste-l-12-12-rouge,https://www.scento.com/brand/lacoste,proposed,popularity_rank 292
-M0089,affordable,Tommy Hilfiger,Tommy Girl,edt,2,1,,tommy-hilfiger-tommy-girl,https://www.scento.com/perfume-database/houses/tommy-hilfiger,proposed,popularity_rank 344
-M0090,affordable,Lacoste,Touch of Pink,edt,2,1,,lacoste-touch-of-pink,https://www.scento.com/brand/lacoste,proposed,popularity_rank 462
-M0091,affordable,Kenneth Cole,Black,edt,2,1,,kenneth-cole-black,https://www.scento.com/perfume-database/houses/kenneth-cole,proposed,popularity_rank 834
-M0092,affordable,Ariana Grande,Cloud,,2,1,,ariana-grande-cloud,https://www.scento.com/brand/ariana-grande,proposed,popularity_rank 863
-M0093,affordable,Nautica,Voyage,edt,2,1,,nautica-voyage,https://www.scento.com/perfume-database/houses/nautica,proposed,popularity_rank 892
-M0094,affordable,Sol de Janeiro,Cheirosa 62,edp,2,1,,sol-de-janeiro-cheirosa-62,https://www.scento.com/perfume-database/houses/sol-de-janeiro,proposed,popularity_rank 910
-M0095,affordable,Kenneth Cole,Reaction,edt,2,1,,kenneth-cole-reaction,https://www.scento.com/perfume-database/houses/kenneth-cole,proposed,popularity_rank 957
-M0096,affordable,Ariana Grande,Sweet Like Candy,,2,1,,ariana-grande-sweet-like-candy,https://www.scento.com/brand/ariana-grande,proposed,popularity_rank 986
-M0097,affordable,Ariana Grande,R.E.M.,,2,1,,ariana-grande-r-e-m,https://www.scento.com/brand/ariana-grande,proposed,popularity_rank 1100
-M0098,affordable,Guess,Bella Vita,edp,2,1,,guess-bella-vita,https://www.scento.com/perfume-database/houses/guess,proposed,unranked
-M0099,affordable,Hollister,Festival Nite,edp,2,1,,hollister-festival-nite,https://www.scento.com/perfume-database/houses/hollister,proposed,unranked
-M0100,affordable,Abercrombie & Fitch,Fierce Cologne,edc,2,1,,abercrombie-and-fitch-fierce-cologne,https://www.scento.com/perfume-database/houses/abercrombie-and-fitch,proposed,unranked
+manifest_id,segment,brand,perfume,concentration,priority,batch,wikidata_qid,scento_id,scento_house_url,status,notes,brand_page_url,verified_fields,verified_by,verified_on,verification_note
+M0001,designer,Yves Saint Laurent,Libre,edp,1,1,,ysl-libre,https://www.scento.com/brand/yves-saint-laurent,approved,popularity_rank 2,,,,,
+M0002,designer,Viktor&Rolf,Flowerbomb,edp,1,1,,viktor-rolf-flowerbomb,https://www.scento.com/brand/viktor-and-rolf,approved,popularity_rank 42,,,,,
+M0003,designer,Maison Margiela Fragrances,Replica By the Fireplace,edt,1,1,,maison-margiela-replica-by-the-fireplace,https://www.scento.com/brand/maison-margiela,approved,popularity_rank 55,,,,,
+M0004,designer,Versace,Dylan Blue,edt,1,1,,versace-dylan-blue,https://www.scento.com/brand/versace,approved,popularity_rank 59,,,,,
+M0005,designer,Lancôme,Idôle,edp,1,1,,lancome-idole,https://www.scento.com/brand/lancome,approved,popularity_rank 66,,,,,
+M0006,designer,Yves Saint Laurent,La Nuit de L'Homme,edp,1,1,,ysl-la-nuit-de-lhomme,https://www.scento.com/brand/yves-saint-laurent,approved,popularity_rank 68,,,,,
+M0007,designer,Carolina Herrera,212 VIP,edp,1,1,,carolina-herrera-212-vip,https://www.scento.com/brand/carolina-herrera,approved,popularity_rank 78,,,,,
+M0008,designer,Givenchy,Gentleman,edp,1,1,,givenchy-gentleman,https://www.scento.com/brand/givenchy,approved,popularity_rank 85,,,,,
+M0009,designer,Chloé,Nomade,edp,1,1,,chloe-nomade,https://www.scento.com/brand/chloe,approved,popularity_rank 91,,,,,
+M0010,designer,Gucci,Bloom,edp,1,1,,gucci-bloom,https://www.scento.com/brand/gucci,approved,popularity_rank 93,,,,,
+M0011,designer,Burberry,Her,edp,1,1,,burberry-her,https://www.scento.com/brand/burberry,approved,popularity_rank 106,,,,,
+M0012,designer,Yves Saint Laurent,Mon Paris,edp,1,1,,ysl-mon-paris,https://www.scento.com/brand/yves-saint-laurent,approved,popularity_rank 110,,,,,
+M0013,designer,Viktor&Rolf,Bonbon,edp,1,1,,viktor-rolf-bonbon,https://www.scento.com/brand/viktor-and-rolf,approved,popularity_rank 120,,,,,
+M0014,designer,Givenchy,L'Interdit,edp,1,1,,givenchy-linterdit,https://www.scento.com/brand/givenchy,approved,popularity_rank 131,,,,,
+M0015,designer,Gucci,Guilty,edp,1,1,,gucci-guilty,https://www.scento.com/brand/gucci,approved,popularity_rank 142,,,,,
+M0016,designer,Maison Margiela Fragrances,Replica Lazy Sunday Morning,edt,1,1,,maison-margiela-replica-lazy-sunday-morning,https://www.scento.com/brand/maison-margiela,approved,popularity_rank 143,,,,,
+M0017,designer,Prada,Luna Rossa Ocean,edp,1,1,,prada-luna-rossa-ocean,https://www.scento.com/brand/prada,approved,popularity_rank 145,,,,,
+M0018,designer,Bvlgari,Aqva Pour Homme,edt,1,1,,bvlgari-aqva-pour-homme,https://www.scento.com/brand/bvlgari,approved,popularity_rank 146,,,,,
+M0019,designer,Hugo Boss,Boss Bottled,edp,1,1,,hugo-boss-boss-bottled,https://www.scento.com/brand/hugo-boss,approved,popularity_rank 147,,,,,
+M0020,designer,Versace,Pour Homme,edt,1,1,,versace-pour-homme,https://www.scento.com/brand/versace,approved,popularity_rank 149,,,,,
+M0021,designer,Dior,Poison,edt,1,1,,dior-poison,https://www.scento.com/brand/dior,approved,popularity_rank 152,,,,,
+M0022,designer,Montblanc,Explorer,edp,1,1,,montblanc-explorer,https://www.scento.com/brand/montblanc,approved,popularity_rank 155,,,,,
+M0023,designer,Ralph Lauren,Polo Blue,edp,1,1,,ralph-lauren-polo-blue,https://www.scento.com/brand/ralph-lauren,approved,popularity_rank 167,,,,,
+M0024,designer,Tom Ford,Neroli Portofino,edp,1,1,,tom-ford-neroli-portofino,https://www.scento.com/brand/tom-ford,approved,popularity_rank 173,,,,,
+M0025,designer,Carolina Herrera,CH,edt,1,1,,carolina-herrera-ch,https://www.scento.com/brand/carolina-herrera,approved,popularity_rank 176,,,,,
+M0026,designer,Issey Miyake,L'Eau d'Issey Pour Homme,edt,1,1,,issey-miyake-leau-dissey-pour-homme,https://www.scento.com/brand/issey-miyake,approved,popularity_rank 179,,,,,
+M0027,designer,Kenzo,Kenzo Homme,edp,1,1,,kenzo-kenzo-homme,https://www.scento.com/perfume-database/houses/kenzo,approved,popularity_rank 183,,,,,
+M0028,designer,Moschino,Toy Boy,edp,1,1,,moschino-toy-boy,https://www.scento.com/brand/moschino,approved,popularity_rank 185,,,,,
+M0029,designer,Rabanne,Olympéa,edp,1,1,,rabanne-olympea,https://www.scento.com/brand/rabanne,approved,popularity_rank 186,,,,,
+M0030,designer,Nina Ricci,L'Air du Temps,edp,1,1,,nina-ricci-lair-du-temps,https://www.scento.com/perfume-database/houses/nina-ricci,approved,popularity_rank 192,,,,,
+M0031,designer,Kayali,Utopia Vanilla Coco 21,edp,1,1,,kayali-utopia-vanilla-coco-21,https://www.scento.com/brand/kayali,approved,popularity_rank 197,,,,,
+M0032,designer,Roberto Cavalli,Paradiso,edp,1,1,,roberto-cavalli-paradiso,https://www.scento.com/perfume-database/houses/roberto-cavalli,approved,popularity_rank 198,,,,,
+M0033,designer,Davidoff,Cool Water Woman,edt,1,1,,davidoff-cool-water-woman,https://www.scento.com/brand/davidoff,approved,popularity_rank 199,,,,,
+M0034,niche,Guerlain,Shalimar,edp,1,1,,guerlain-shalimar,https://www.scento.com/brand/guerlain,approved,popularity_rank 3,,,,,
+M0035,niche,Creed,Aventus,edp,1,1,,creed-aventus,https://www.scento.com/brand/creed,approved,popularity_rank 5,,,,,
+M0036,niche,Maison Francis Kurkdjian,Baccarat Rouge 540,edp,1,1,,mfk-baccarat-rouge-540,https://www.scento.com/brand/maison-francis-kurkdjian,approved,popularity_rank 6,,,,,
+M0037,niche,Byredo,Gypsy Water,edp,1,1,,byredo-gypsy-water,https://www.scento.com/brand/byredo,approved,popularity_rank 8,,,,,
+M0038,niche,Parfums de Marly,Layton,edp,1,1,,parfums-de-marly-layton,https://www.scento.com/brand/parfums-de-marly,approved,popularity_rank 9,,,,,
+M0039,niche,Kilian Paris,Angels' Share,edp,1,1,,kilian-angels-share,https://www.scento.com/brand/by-kilian,approved,popularity_rank 13,,,,,
+M0040,niche,Guerlain,Mitsouko,edp,1,1,,guerlain-mitsouko,https://www.scento.com/brand/guerlain,approved,popularity_rank 16,,,,,
+M0041,niche,Frédéric Malle,Portrait of a Lady,edp,1,1,,frederic-malle-portrait-of-a-lady,https://www.scento.com/brand/frederic-malle,approved,popularity_rank 17,,,,,
+M0042,niche,Creed,Silver Mountain Water,edp,1,1,,creed-silver-mountain-water,https://www.scento.com/brand/creed,approved,popularity_rank 19,,,,,
+M0043,niche,Jo Malone London,English Pear & Freesia,,1,1,,jo-malone-english-pear-and-freesia,https://www.scento.com/brand/jo-malone-london,approved,popularity_rank 21,,,,,
+M0044,niche,Maison Francis Kurkdjian,Aqua Universalis,edt,1,1,,mfk-aqua-universalis,https://www.scento.com/brand/maison-francis-kurkdjian,approved,popularity_rank 22,,,,,
+M0045,niche,Byredo,Bal d'Afrique,edp,1,1,,byredo-bal-dafrique,https://www.scento.com/brand/byredo,approved,popularity_rank 26,,,,,
+M0046,niche,Parfums de Marly,Delina,edp,1,1,,parfums-de-marly-delina,https://www.scento.com/brand/parfums-de-marly,approved,popularity_rank 27,,,,,
+M0047,niche,Kilian Paris,"Love, Don't Be Shy",,1,1,,kilian-love-dont-be-shy,https://www.scento.com/brand/by-kilian,approved,popularity_rank 34,,,,,
+M0048,middle_eastern,Amouage,Reflection Man,,1,1,,amouage-reflection-man,https://www.scento.com/brand/amouage,approved,popularity_rank 37,,,,,
+M0049,niche,Frédéric Malle,Musc Ravageur,edp,1,1,,frederic-malle-musc-ravageur,https://www.scento.com/brand/frederic-malle,approved,popularity_rank 40,,,,,
+M0050,niche,Creed,Green Irish Tweed,edp,1,1,,creed-green-irish-tweed,https://www.scento.com/brand/creed,approved,popularity_rank 44,,,,,
+M0051,niche,Jo Malone London,Wood Sage & Sea Salt,,1,1,,jo-malone-wood-sage-and-sea-salt,https://www.scento.com/brand/jo-malone-london,approved,popularity_rank 46,,,,,
+M0052,niche,Maison Francis Kurkdjian,Grand Soir,edp,1,1,,mfk-grand-soir,https://www.scento.com/brand/maison-francis-kurkdjian,approved,popularity_rank 47,,,,,
+M0053,niche,Byredo,Mojave Ghost,edp,1,1,,byredo-mojave-ghost,https://www.scento.com/brand/byredo,approved,popularity_rank 53,,,,,
+M0054,niche,Parfums de Marly,Pegasus,edp,1,1,,parfums-de-marly-pegasus,https://www.scento.com/brand/parfums-de-marly,approved,popularity_rank 56,,,,,
+M0055,niche,Montale,Arabians Tonka,edp,1,1,,montale-arabians-tonka,https://www.scento.com/brand/montale,approved,popularity_rank 58,,,,,
+M0056,niche,Mancera,Cedrat Boise,,1,1,,mancera-cedrat-boise,https://www.scento.com/brand/mancera,approved,popularity_rank 63,,,,,
+M0057,niche,Kilian Paris,Good Girl Gone Bad,,1,1,,kilian-good-girl-gone-bad,https://www.scento.com/brand/by-kilian,approved,popularity_rank 65,,,,,
+M0058,niche,Nishane,Hacivat,extrait,1,1,,nishane-hacivat,https://www.scento.com/brand/nishane,approved,popularity_rank 67,,,,,
+M0059,niche,Guerlain,Jicky,edp,1,1,,guerlain-jicky,https://www.scento.com/brand/guerlain,approved,popularity_rank 70,,,,,
+M0060,niche,Tiziana Terenzi,Kirke,extrait,1,1,,tiziana-terenzi-kirke,https://www.scento.com/brand/tiziana-terenzi,approved,popularity_rank 72,,,,,
+M0061,middle_eastern,Lattafa,Khamrah,,1,1,,lattafa-khamrah,https://www.scento.com/brand/lattafa,approved,popularity_rank 74,,,,,
+M0062,middle_eastern,Armaf,Club de Nuit Intense Man,edp,1,1,,armaf-club-de-nuit-intense-man,https://www.scento.com/brand/armaf,approved,popularity_rank 77,,,,,
+M0063,middle_eastern,Afnan,9 PM Night Out,,1,1,,afnan-9pm,https://www.scento.com/brand/afnan,approved,popularity_rank 81,,,,,
+M0064,middle_eastern,Lattafa,Yara,,1,1,,lattafa-yara,https://www.scento.com/brand/lattafa,approved,popularity_rank 118,,,,,
+M0065,middle_eastern,Lattafa,Asad,,1,1,,lattafa-asad,https://www.scento.com/brand/lattafa,approved,popularity_rank 171,,,,,
+M0066,middle_eastern,Armaf,Club de Nuit Milestone,edp,1,1,,armaf-club-de-nuit-milestone,https://www.scento.com/brand/armaf,approved,popularity_rank 175,,,,,
+M0067,middle_eastern,Afnan,9 PM Elixir,edp,1,1,,afnan-9pm-elixir,https://www.scento.com/brand/afnan,approved,popularity_rank 181,,,,,
+M0068,middle_eastern,Lattafa,Fakhar Black,edp,2,1,,lattafa-fakhar-black,https://www.scento.com/brand/lattafa,approved,popularity_rank 234,,,,,
+M0069,middle_eastern,Armaf,Club de Nuit Iconic,extrait,2,1,,armaf-club-de-nuit-iconic,https://www.scento.com/brand/armaf,approved,popularity_rank 239,,,,,
+M0070,middle_eastern,Afnan,Supremacy Not Only Intense,,2,1,,afnan-supremacy-not-only-intense,https://www.scento.com/brand/afnan,approved,popularity_rank 246,,,,,
+M0071,middle_eastern,Lattafa,Fakhar Rose,edp,2,1,,lattafa-fakhar-rose,https://www.scento.com/brand/lattafa,approved,popularity_rank 307,,,,,
+M0072,middle_eastern,Armaf,Club de Nuit Precieux,,2,1,,armaf-club-de-nuit-precieux,https://www.scento.com/brand/armaf,approved,popularity_rank 313,,,,,
+M0073,middle_eastern,Afnan,Supremacy Silver,,2,1,,afnan-supremacy-silver,https://www.scento.com/brand/afnan,approved,popularity_rank 321,,,,,
+M0074,middle_eastern,Lattafa,Khamrah Qahwa,,2,1,,lattafa-khamrah-qahwa,https://www.scento.com/brand/lattafa,approved,popularity_rank 389,,,,,
+M0075,middle_eastern,Armaf,Odyssey Mega,edp,2,1,,armaf-odyssey-mega,https://www.scento.com/brand/armaf,approved,popularity_rank 396,,,,,
+M0076,middle_eastern,Afnan,Supremacy Incense,,2,1,,afnan-supremacy-incense,https://www.scento.com/brand/afnan,approved,popularity_rank 405,,,,,
+M0077,middle_eastern,Armaf,Odyssey Aoud,edp,2,1,,armaf-odyssey-aoud,https://www.scento.com/brand/armaf,approved,popularity_rank 488,,,,,
+M0078,middle_eastern,Afnan,Turathi Blue,edp,2,1,,afnan-turathi-blue,https://www.scento.com/brand/afnan,approved,popularity_rank 498,,,,,
+M0079,middle_eastern,Rasasi,Hawas for Him,edp,2,1,,rasasi-hawas-for-him,https://www.scento.com/perfume-database/houses/rasasi,approved,popularity_rank 675,,,,,
+M0080,middle_eastern,Swiss Arabian,Shaghaf Oud,,2,1,,swiss-arabian-shaghaf-oud,https://www.scento.com/brand/swiss-arabian,approved,popularity_rank 700,,,,,
+M0081,middle_eastern,Al Haramain,Amber Oud Gold Edition,edp,2,1,,al-haramain-amber-oud-gold-edition,https://www.scento.com/brand/al-haramain,approved,popularity_rank 714,,,,,
+M0082,middle_eastern,Orientica,Amber Rouge,edp,2,1,,orientica-amber-rouge,https://www.scento.com/perfume-database/houses/orientica,approved,popularity_rank 751,,,,,
+M0083,middle_eastern,Rasasi,Hawas Ice,edp,2,1,,rasasi-hawas-ice,https://www.scento.com/perfume-database/houses/rasasi,approved,popularity_rank 787,,,,,
+M0084,middle_eastern,Ajmal,Evoke,edp,2,1,,ajmal-evoke,https://www.scento.com/perfume-database/houses/ajmal,approved,popularity_rank 790,,,,,
+M0085,middle_eastern,Swiss Arabian,Layali,,2,1,,swiss-arabian-layali,https://www.scento.com/brand/swiss-arabian,approved,popularity_rank 814,,,,,
+M0086,middle_eastern,Arabian Oud,Madawi,edp,2,1,,arabian-oud-madawi,https://www.scento.com/perfume-database/houses/arabian-oud,approved,popularity_rank 817,,,,,
+M0087,middle_eastern,Rasasi,La Yuqawam,edp,2,1,,rasasi-la-yuqawam,https://www.scento.com/perfume-database/houses/rasasi,approved,popularity_rank 908,,,,,
+M0088,affordable,Lacoste,L.12.12 Rouge,edt,2,1,,lacoste-l-12-12-rouge,https://www.scento.com/brand/lacoste,approved,popularity_rank 292,,,,,
+M0089,affordable,Tommy Hilfiger,Tommy Girl,edt,2,1,,tommy-hilfiger-tommy-girl,https://www.scento.com/perfume-database/houses/tommy-hilfiger,approved,popularity_rank 344,,,,,
+M0090,affordable,Lacoste,Touch of Pink,edt,2,1,,lacoste-touch-of-pink,https://www.scento.com/brand/lacoste,approved,popularity_rank 462,,,,,
+M0091,affordable,Kenneth Cole,Black,edt,2,1,,kenneth-cole-black,https://www.scento.com/perfume-database/houses/kenneth-cole,approved,popularity_rank 834,,,,,
+M0092,affordable,Ariana Grande,Cloud,,2,1,,ariana-grande-cloud,https://www.scento.com/brand/ariana-grande,approved,popularity_rank 863,,,,,
+M0093,affordable,Nautica,Voyage,edt,2,1,,nautica-voyage,https://www.scento.com/perfume-database/houses/nautica,approved,popularity_rank 892,,,,,
+M0094,affordable,Sol de Janeiro,Cheirosa 62,edp,2,1,,sol-de-janeiro-cheirosa-62,https://www.scento.com/perfume-database/houses/sol-de-janeiro,approved,popularity_rank 910,,,,,
+M0095,affordable,Kenneth Cole,Reaction,edt,2,1,,kenneth-cole-reaction,https://www.scento.com/perfume-database/houses/kenneth-cole,approved,popularity_rank 957,,,,,
+M0096,affordable,Ariana Grande,Sweet Like Candy,,2,1,,ariana-grande-sweet-like-candy,https://www.scento.com/brand/ariana-grande,approved,popularity_rank 986,,,,,
+M0097,affordable,Ariana Grande,R.E.M.,,2,1,,ariana-grande-r-e-m,https://www.scento.com/brand/ariana-grande,approved,popularity_rank 1100,,,,,
+M0098,affordable,Guess,Bella Vita,edp,2,1,,guess-bella-vita,https://www.scento.com/perfume-database/houses/guess,approved,unranked,,,,,
+M0099,affordable,Hollister,Festival Nite,edp,2,1,,hollister-festival-nite,https://www.scento.com/perfume-database/houses/hollister,approved,unranked,,,,,
+M0100,affordable,Abercrombie & Fitch,Fierce Cologne,edc,2,1,,abercrombie-and-fitch-fierce-cologne,https://www.scento.com/perfume-database/houses/abercrombie-and-fitch,approved,unranked,,,,,

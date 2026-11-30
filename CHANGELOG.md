@@ -14,7 +14,10 @@ versions follow [SemVer](https://semver.org/).
 - Batch 1 manifest: 100 perfumes (33 designer / 27 niche / 27 Middle Eastern / 13 affordable), drafted by a stated rule.
 - Perfume API: per-fact `sources`, accord `method`, `concentration`, licence and attribution on the data source.
 - Website: licence credit, per-fact sources and "derived from the published notes" labelling; footer credit.
-- CI: catalogue dry run against the pinned dataset with the report kept as an artifact. 22 new tests (79 total).
+- Publishing requires a person's check against the perfume house's own page (`make catalogue-checklist`,
+  `make catalogue-verify`); checked facts get a verified citation and the perfume a "last verified" date.
+- Batch 1 approved by the owner; Amouage counted as Middle Eastern.
+- CI: catalogue dry run against the pinned dataset with the report kept as an artifact. 36 new tests (93 total).
 
 
 ### Added — Phase 2: website
