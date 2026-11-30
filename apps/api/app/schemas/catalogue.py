@@ -15,6 +15,8 @@ class DataSourceOut(ORM):
     licence: str
     redistribution_allowed: bool
     is_synthetic: bool
+    licence_url: str | None = None
+    attribution_text: str | None = None
 
 
 class FamilyOut(ORM):
@@ -94,6 +96,7 @@ class PerfumeAccordOut(ORM):
     slug: str
     name: str
     strength: int = Field(description="Relative prominence 1–100 (editorial/source data, not a measurement)")
+    method: str = Field("derived", description="derived (computed from the note pyramid), editorial or source")
 
 
 class PerfumeSummary(ORM):
@@ -107,6 +110,14 @@ class PerfumeSummary(ORM):
     last_verified_at: datetime | None = None
 
 
+class FactSourceOut(ORM):
+    field: str = Field(description="Which fact this cites, e.g. notes.top, release_year")
+    source: str
+    source_url: str | None = None
+    retrieved_at: datetime
+    verified_at: datetime | None = None
+
+
 class PerfumeDetail(PerfumeSummary):
     description: str | None = None
     gender_positioning: str | None = None
@@ -114,7 +125,9 @@ class PerfumeDetail(PerfumeSummary):
     notes: Pyramid
     accords: list[PerfumeAccordOut]
     perfumers: list[PerfumerOut]
+    concentration: Concentration | None = None
     data_source: DataSourceOut | None = None
+    sources: list[FactSourceOut] = Field(default_factory=list, description="One citation per published fact")
 
 
 class BrandDetail(BrandOut):

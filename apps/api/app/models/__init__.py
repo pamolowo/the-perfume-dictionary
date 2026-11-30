@@ -15,8 +15,18 @@ from app.models.catalogue import (
     Perfumer,
     PerfumeVariant,
 )
+from app.models.importing import (
+    BrandAlias,
+    ExternalId,
+    FactSource,
+    ImportRun,
+    PerfumeRelation,
+    ReviewItem,
+    StagingRecord,
+)
 
 __all__ = [
     "Accord", "Brand", "Concentration", "DataSource", "FragranceFamily", "Note", "NoteAlias", "NotePosition",
     "Perfume", "PerfumeAccord", "PerfumeNote", "PerfumePerfumer", "Perfumer", "PerfumeVariant",
+    "BrandAlias", "ExternalId", "FactSource", "ImportRun", "PerfumeRelation", "ReviewItem", "StagingRecord",
 ]

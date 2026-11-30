@@ -5,6 +5,22 @@ versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added — Phase 1.5: real catalogue pipeline (batch 1 drafted, awaiting approval)
+- Migration 0002 (expand-only): external IDs, per-fact sources, brand aliases, factual perfume relations ("inspired by"
+  rejected by the database), import runs, staging records, review queue; brand segment, perfume concentration and
+  status, accord method, data-source licence fields.
+- Offline import pipeline `python -m app.catalogue_import` on the Scento Perfume Database (CC BY 4.0) pinned to a
+  commit with SHA-256 checks: stage → normalise → match → review → publish; idempotent; report per run.
+- Batch 1 manifest: 100 perfumes (33 designer / 27 niche / 27 Middle Eastern / 13 affordable), drafted by a stated rule.
+- Perfume API: per-fact `sources`, accord `method`, `concentration`, licence and attribution on the data source.
+- Website: licence credit, per-fact sources and "derived from the published notes" labelling; footer credit.
+- Publishing requires a person's check against the perfume house's own page (`make catalogue-checklist`,
+  `make catalogue-verify`); checked facts get a verified citation and the perfume a "last verified" date. The owner
+  deferred the requirement: `make catalogue-publish` skips it for now (`--skip-house-check`) and reports the count.
+- Batch 1 approved by the owner; Amouage counted as Middle Eastern.
+- CI: catalogue dry run against the pinned dataset with the report kept as an artifact. 38 new tests (95 total).
+
+
 ### Added — Phase 2: website
 - Pages: home, perfumes (filters + pagination), perfume profile (pyramid, accords, bottles, provenance), houses,
   notes (grouped by family, alias search), accords, perfumers, site-wide search, not-found and error states.

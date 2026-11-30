@@ -27,7 +27,11 @@ export function AccordBars({ accords }: { accords: Schemas["PerfumeAccordOut"][]
           ))}
         </ul>
       )}
-      <p className="text-xs text-subtle">Relative prominence within this perfume, from catalogue data. Not a lab measurement.</p>
+      <p className="text-xs text-subtle">
+        {accords.every((a) => (a.method ?? "derived") === "derived")
+          ? "Derived from the published notes: how prominent each accord is likely to be. Not a lab measurement."
+          : "Relative prominence within this perfume, from catalogue data. Not a lab measurement."}
+      </p>
     </section>
   );
 }

@@ -389,6 +389,8 @@ export interface components {
         DataSourceOut: {
             /** Access Method */
             access_method: string;
+            /** Attribution Text */
+            attribution_text: string | null;
             /**
              * Id
              * Format: uuid
@@ -398,6 +400,8 @@ export interface components {
             is_synthetic: boolean;
             /** Licence */
             licence: string;
+            /** Licence Url */
+            licence_url: string | null;
             /** Name */
             name: string;
             /** Redistribution Allowed */
@@ -417,6 +421,25 @@ export interface components {
         /** ErrorResponse */
         ErrorResponse: {
             error: components["schemas"]["ErrorBody"];
+        };
+        /** FactSourceOut */
+        FactSourceOut: {
+            /**
+             * Field
+             * @description Which fact this cites, e.g. notes.top, release_year
+             */
+            field: string;
+            /**
+             * Retrieved At
+             * Format: date-time
+             */
+            retrieved_at: string;
+            /** Source */
+            source: string;
+            /** Source Url */
+            source_url: string | null;
+            /** Verified At */
+            verified_at: string | null;
         };
         /** FamilyOut */
         FamilyOut: {
@@ -552,6 +575,12 @@ export interface components {
         };
         /** PerfumeAccordOut */
         PerfumeAccordOut: {
+            /**
+             * Method
+             * @description derived (computed from the note pyramid), editorial or source
+             * @default derived
+             */
+            method: string;
             /** Name */
             name: string;
             /** Slug */
@@ -567,6 +596,7 @@ export interface components {
             /** Accords */
             accords: components["schemas"]["PerfumeAccordOut"][];
             brand: components["schemas"]["BrandSummary"];
+            concentration: components["schemas"]["Concentration"] | null;
             data_source: components["schemas"]["DataSourceOut"] | null;
             /** Description */
             description: string | null;
@@ -591,6 +621,11 @@ export interface components {
             release_year: number | null;
             /** Slug */
             slug: string;
+            /**
+             * Sources
+             * @description One citation per published fact
+             */
+            sources: components["schemas"]["FactSourceOut"][];
             /** Variants */
             variants: components["schemas"]["VariantOut"][];
         };

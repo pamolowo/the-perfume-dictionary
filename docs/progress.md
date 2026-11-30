@@ -1,6 +1,25 @@
 # Progress
 
-## Phase 2 — website (awaiting approval)
+## Phase 1.5 — real catalogue (batch 1 approved; ready to publish)
+
+**Verified here:** migration 0002 up/down/up with data and `alembic check` clean; 79 API tests (22 new for the
+pipeline); batch 1 dry run on a production-like database (no synthetic seed): 100 new, 0 review, catalogue untouched;
+publish of the same 100 in a scratch database, twice — identical counts (100 perfumes, 56 houses, 189 notes, 722
+accord links, 1,094 citations), 0 uncited facts, 0 duplicates; the real YSL Libre page shows source, licence, credit
+and 8 per-fact citations; web lint/build and 26 e2e runs pass.
+
+**Not verifiable here:** the CI download of the pinned dataset from GitHub (works from this workspace via the clone).
+
+**Owner decisions (2026-11-30):** batch 1 approved (all 100); affordable perfumes to be hand-researched and cited to
+house pages; keep all 8 families (Chypre/Fougère by hand); Amouage counts as Middle Eastern; **every record is checked
+by a person against the house's own page** — built and tested, then **deferred** the same day: `make
+catalogue-publish` currently skips it, records show as not yet verified (95 API tests).
+
+**Next:** owner runs `make catalogue-publish b=1` locally (real batch 1, verified here twice: 100 published, 0
+uncited, 0 duplicates, 100 unverified). Claude drafts batch 2 and starts the hand-researched affordable records.
+
+
+## Phase 2 — website ✅ released v0.3.0
 
 **Verified here:** 22 unit tests; 26 Playwright runs (13 scenarios × mobile/desktop) with axe, run twice; Lighthouse on
 8 page types — accessibility 100, best practices 100, performance 80–100; production build; the web image's
@@ -10,7 +29,7 @@ and pip-audit clean.
 
 **Not verifiable here:** the GitHub Actions run itself (first run of the Lighthouse step on GitHub's Chrome).
 
-**Next:** owner approval → Phase 3 (free cloud preview at perfume.pambydesign.net).
+**Next:** Phase 1.5 (real catalogue), then Phase 3 (free cloud preview at perfume.pambydesign.net).
 
 
 ## Phase 1 — catalogue database & API ✅ released v0.2.0 (2026-11-25)
