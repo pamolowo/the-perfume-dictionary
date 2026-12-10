@@ -16,6 +16,8 @@ reset: ## Stop the stack AND delete the local database volume
 	docker compose down -v
 logs: ## Follow logs from every service
 	docker compose logs -f
+db-shell: ## Open a SQL prompt on the local database (\q to quit)
+	docker compose exec db psql -U postgres -d perfume
 
 ## ── Development without Docker ─────────────────────────────────
 install: ## Install API (venv) and web dependencies
@@ -65,4 +67,4 @@ k8s-deploy: ## Rebuild images and redeploy to the kind cluster
 k8s-down: ## Delete the kind cluster
 	bash scripts/k8s-local.sh down
 
-.PHONY: help up down reset logs install dev-api seed catalogue-dry-run catalogue-publish catalogue-checklist catalogue-verify catalogue-review migration dev-web lint test e2e api-types k8s-validate k8s-up k8s-deploy k8s-down
+.PHONY: help up down reset logs db-shell install dev-api seed catalogue-dry-run catalogue-publish catalogue-checklist catalogue-verify catalogue-review migration dev-web lint test e2e api-types k8s-validate k8s-up k8s-deploy k8s-down

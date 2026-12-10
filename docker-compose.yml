@@ -20,7 +20,8 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       POSTGRES_DB: perfume
-    ports: ["5432:5432"]
+    # Only this computer can connect (not other devices on your network). Login: postgres / postgres, database perfume.
+    ports: ["127.0.0.1:5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d perfume"]
