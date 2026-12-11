@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Out(BaseModel):
@@ -16,6 +16,7 @@ class PageInfo(Out):
     limit: int
     next_cursor: str | None = None
     has_more: bool = False
+    total: int | None = Field(None, description="Items matching the filters, where the endpoint counts them")
 
 
 class Page[T](Out):

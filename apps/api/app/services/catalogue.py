@@ -80,13 +80,12 @@ def detail_options():
     )
 
 
-def list_perfumes(
+def _filtered_perfumes(
     db: Session, *, q: str | None = None, brand: str | None = None, note: str | None = None,
     family: str | None = None, perfumer: str | None = None, accord: str | None = None, concentration: str | None = None,
-    year_from: int | None = None, year_to: int | None = None, sort: PerfumeSort = "name",
-    limit: int = 20, cursor: str | None = None,
-) -> tuple[list[Perfume], str | None]:
-    stmt = select(Perfume).options(*summary_options())
+    year_from: int | None = None, year_to: int | None = None,
+):
+    stmt = select(Perfume)
     if q:
         like = _like(q)
         note_match = Perfume.note_links.any(PerfumeNote.note.has(
@@ -107,11 +106,31 @@ def list_perfumes(
     if accord:
         stmt = stmt.where(Perfume.accord_links.any(PerfumeAccord.accord.has(Accord.slug == accord)))
     if concentration:
-        stmt = stmt.where(Perfume.variants.any(PerfumeVariant.concentration == concentration))
+        stmt = stmt.where(or_(Perfume.concentration == concentration,
+                              Perfume.variants.any(PerfumeVariant.concentration == concentration)))
     if year_from is not None:
         stmt = stmt.where(Perfume.release_year >= year_from)
     if year_to is not None:
         stmt = stmt.where(Perfume.release_year <= year_to)
+
+    return stmt
+
+
+def count_perfumes(db: Session, **filters) -> int:
+    """How many perfumes match the same filters as list_perfumes (for "x of N" on the site)."""
+    sub = _filtered_perfumes(db, **filters).with_only_columns(Perfume.id).distinct().subquery()
+    return db.scalar(select(func.count()).select_from(sub)) or 0
+
+
+def list_perfumes(
+    db: Session, *, q: str | None = None, brand: str | None = None, note: str | None = None,
+    family: str | None = None, perfumer: str | None = None, accord: str | None = None, concentration: str | None = None,
+    year_from: int | None = None, year_to: int | None = None, sort: PerfumeSort = "name",
+    limit: int = 20, cursor: str | None = None,
+) -> tuple[list[Perfume], str | None]:
+    stmt = _filtered_perfumes(db, q=q, brand=brand, note=note, family=family, perfumer=perfumer, accord=accord,
+                              concentration=concentration, year_from=year_from, year_to=year_to)
+    stmt = stmt.options(*summary_options())
 
     if sort == "name":
         key = func.lower(Perfume.name)
@@ -155,7 +174,7 @@ def get_perfume(db: Session, ident: str) -> Perfume:
 
 
 def pyramid_of(p: Perfume) -> dict:
-    out = {"top": [], "heart": [], "base": []}
+    out = {"top": [], "heart": [], "base": [], "unordered": []}
     for link in sorted(p.note_links, key=lambda x: (x.position.value, x.sort_order)):
         out[link.position.value].append(link.note)
     return out
