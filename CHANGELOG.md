@@ -5,6 +5,16 @@ versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added — catalogue sync (keeping the dictionary current)
+- `data/catalogue/sources.toml`: every update source with terms, licence and an on/off switch; rules enforced
+  before a source runs (`make catalogue-sources`).
+- Wikidata (CC0): fills missing launch years and perfumers for perfumes we have, cited, never overwriting; recent
+  Wikidata perfumes of our houses and disagreements become leads.
+- Watchers that only create leads: new Scento snapshots, press-release feeds (RSS/Atom), a house's own launches page
+  (robots.txt, ETag/Last-Modified, rate limits, baseline on first run).
+- `make catalogue-sync`, `make catalogue-leads`; migration 0004 (`catalogue_leads`, `source_states`); ADR 0010.
+  38 new tests (145 API tests).
+
 ### Added — Phase 1.6: full catalogue
 - All 1,479 perfumes of the pinned open dataset (batch 2, approved by the owner), 160 houses; `draft` command to add
   every eligible record of a new snapshot as one batch.

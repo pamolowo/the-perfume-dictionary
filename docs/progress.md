@@ -1,5 +1,16 @@
 # Progress
 
+## Catalogue sync (in review)
+
+**Verified here:** migration 0004 up/down/up, `alembic check` clean; 145 API tests (38 new: source rules, polite
+fetching, robots.txt, 429, conditional requests, snapshot, Wikidata fill/conflict/ambiguity/perfumers, feeds, page
+watch baseline, runner isolation, dry run). Live: the Scento snapshot check against GitHub reports "up to date at
+086769e".
+
+**Not verifiable here:** a live Wikidata query (this build environment can't reach query.wikidata.org); it runs on
+the owner's computer with `make catalogue-sync`. No feed or house page is enabled yet: each needs its terms read first.
+
+
 ## Phase 1.6 — full catalogue (in review)
 
 **Verified here:** fresh database, migrations to 0003, seed without samples, batches 1 and 2 published twice:
