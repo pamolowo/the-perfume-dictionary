@@ -38,6 +38,12 @@ catalogue-checklist: ## Write what to check on each house's page: make catalogue
 	cd apps/api && .venv/bin/python -m app.catalogue_import checklist --batch $(b)
 catalogue-verify: ## Record a house-page check: make catalogue-verify id=M0001 url=https://... by=NAME [fields=name,concentration,notes]
 	cd apps/api && .venv/bin/python -m app.catalogue_import verify $(id) --url "$(url)" --by "$(by)" --fields "$(or $(fields),name,concentration,notes)"
+catalogue-sources: ## List update sources, whether each may run, and why not
+	cd apps/api && .venv/bin/python -m app.catalogue_sync sources
+catalogue-sync: ## Run every enabled update source (report in data/catalogue/reports); add d=1 for a dry run
+	cd apps/api && .venv/bin/python -m app.catalogue_sync run $(if $(d),--dry-run,)
+catalogue-leads: ## New launches, snapshots and disagreements waiting for a person
+	cd apps/api && .venv/bin/python -m app.catalogue_sync leads
 catalogue-review: ## List open review items from imports
 	cd apps/api && .venv/bin/python -m app.catalogue_import review
 migration: ## Autogenerate a migration: make migration m="add perfume launch date"
@@ -69,4 +75,4 @@ k8s-deploy: ## Rebuild images and redeploy to the kind cluster
 k8s-down: ## Delete the kind cluster
 	bash scripts/k8s-local.sh down
 
-.PHONY: help up down reset logs db-shell install dev-api seed remove-samples catalogue-dry-run catalogue-publish catalogue-checklist catalogue-verify catalogue-review migration dev-web lint test e2e api-types k8s-validate k8s-up k8s-deploy k8s-down
+.PHONY: help up down reset logs db-shell install dev-api seed remove-samples catalogue-dry-run catalogue-publish catalogue-checklist catalogue-verify catalogue-sources catalogue-sync catalogue-leads catalogue-review migration dev-web lint test e2e api-types k8s-validate k8s-up k8s-deploy k8s-down

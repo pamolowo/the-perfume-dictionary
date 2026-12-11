@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     db_pooling: Literal["pool", "none"] = "pool"
     # Load the fictional sample perfumes with the seed (tests and CI need them; the local site with real data does not).
     seed_samples: bool = True
+    # Contact shown in the catalogue sync's User-Agent, so site owners can reach us (Wikimedia policy requires one).
+    sync_contact: str = "https://github.com/pamolowo/the-perfume-dictionary"
 
     @field_validator("database_url")
     @classmethod

@@ -133,3 +133,43 @@ class ReviewItem(UUIDPk, Timestamps, Base):
         ),
         CheckConstraint("status IN ('open','approved','rejected')", name="status_known"),
     )
+
+
+# ── catalogue sync (ADR 0010): sources that keep the dictionary current ────────────────────────────────────────
+LEAD_KINDS = "('new_snapshot','new_perfume','launch_news','conflict')"
+
+
+class CatalogueLead(UUIDPk, Timestamps, Base):
+    """Something a source suggests a person should look at: a new dataset snapshot, a launch announcement, a new
+    product on a house's page, or a value that disagrees with ours. Leads never change the catalogue by themselves."""
+
+    __tablename__ = "catalogue_leads"
+    source_key: Mapped[str] = mapped_column(String(60), index=True)
+    kind: Mapped[str] = mapped_column(String(20))
+    title: Mapped[str] = mapped_column(String(500))
+    url: Mapped[str | None] = mapped_column(String(1000))
+    brand_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("brands.id", ondelete="SET NULL"), index=True)
+    perfume_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("perfumes.id", ondelete="SET NULL"), index=True)
+    detail: Mapped[dict] = mapped_column(JSONB, default=dict)
+    fingerprint: Mapped[str] = mapped_column(String(200))  # the same lead from the same source is created once
+    status: Mapped[str] = mapped_column(String(10), default="open", server_default="open")
+    decided_by: Mapped[str | None] = mapped_column(String(100))
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    __table_args__ = (
+        UniqueConstraint("source_key", "fingerprint", name="uq_catalogue_leads_source_fingerprint"),
+        CheckConstraint(f"kind IN {LEAD_KINDS}", name="kind_known"),
+        CheckConstraint("status IN ('open','done','dismissed')", name="status_known"),
+    )
+
+
+class SourceState(Timestamps, Base):
+    """What we last saw from a watched source, so each check fetches politely (ETag / Last-Modified) and reports only
+    what is new. Stores links and identifiers, never page text."""
+
+    __tablename__ = "source_states"
+    source_key: Mapped[str] = mapped_column(String(60), primary_key=True)
+    etag: Mapped[str | None] = mapped_column(String(200))
+    last_modified: Mapped[str | None] = mapped_column(String(100))
+    seen: Mapped[list] = mapped_column(JSONB, default=list)
+    last_checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_status: Mapped[str | None] = mapped_column(String(300))
