@@ -27,6 +27,8 @@ dev-api: ## Run the API with reload (needs Postgres and .env)
 	cd apps/api && .venv/bin/alembic upgrade head && .venv/bin/uvicorn app.main:app --reload
 seed: ## Load reference data + SYNTHETIC demo catalogue (idempotent)
 	cd apps/api && .venv/bin/python -m app.seed
+remove-samples: ## Delete the fictional sample perfumes from the local database (make seed brings them back)
+	cd apps/api && .venv/bin/python -m app.seed --remove-samples
 catalogue-dry-run: ## Dry-run an import batch: make catalogue-dry-run b=1 (catalogue untouched; report in data/catalogue/reports)
 	cd apps/api && .venv/bin/python -m app.catalogue_import run --batch $(b)
 # House-page check deferred by the owner (2026-11-30): remove --skip-house-check to require it again.
@@ -67,4 +69,4 @@ k8s-deploy: ## Rebuild images and redeploy to the kind cluster
 k8s-down: ## Delete the kind cluster
 	bash scripts/k8s-local.sh down
 
-.PHONY: help up down reset logs db-shell install dev-api seed catalogue-dry-run catalogue-publish catalogue-checklist catalogue-verify catalogue-review migration dev-web lint test e2e api-types k8s-validate k8s-up k8s-deploy k8s-down
+.PHONY: help up down reset logs db-shell install dev-api seed remove-samples catalogue-dry-run catalogue-publish catalogue-checklist catalogue-verify catalogue-review migration dev-web lint test e2e api-types k8s-validate k8s-up k8s-deploy k8s-down

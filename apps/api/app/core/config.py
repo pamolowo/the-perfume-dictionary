@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     # "pool" for long-running servers (compose, Kubernetes); "none" for serverless hosts, where each instance should
     # open a connection per request against a pooled endpoint (e.g. Neon's -pooler host).
     db_pooling: Literal["pool", "none"] = "pool"
+    # Load the fictional sample perfumes with the seed (tests and CI need them; the local site with real data does not).
+    seed_samples: bool = True
 
     @field_validator("database_url")
     @classmethod

@@ -42,7 +42,8 @@ services:
     image: perfume-api:local
     build: *api-build
     command: ["python", "-m", "app.seed"]
-    environment: *api-env
+    # Reference notes always; the fictional sample perfumes only when SEED_SAMPLES=true (CI end-to-end tests).
+    environment: { <<: *api-env, SEED_SAMPLES: "${SEED_SAMPLES:-false}" }
     depends_on:
       migrate: { condition: service_completed_successfully }
     restart: "no"
