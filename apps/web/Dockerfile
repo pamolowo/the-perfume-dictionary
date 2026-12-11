@@ -29,6 +29,10 @@ LABEL org.opencontainers.image.title="perfume-web" \
       org.opencontainers.image.version="${APP_VERSION}" \
       org.opencontainers.image.revision="${GIT_SHA}"
 WORKDIR /app
+# The running site needs only `node`. Remove npm, npx and corepack from the final image: they're never used at
+# runtime and carry their own bundled dependencies (e.g. cross-spawn) that the image scan would otherwise flag.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+           /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 COPY --from=build --chown=10001:10001 /repo/apps/web/.next/standalone ./
 COPY --from=build --chown=10001:10001 /repo/apps/web/.next/static ./apps/web/.next/static
 COPY --from=build --chown=10001:10001 /repo/apps/web/public ./apps/web/public

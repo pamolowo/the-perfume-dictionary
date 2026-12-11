@@ -297,6 +297,7 @@
      "cologne",
      "body_mist",
      "oil",
+     "elixir",
      "other"
     ],
     "title": "Concentration",
@@ -702,7 +703,8 @@
     "enum": [
      "top",
      "heart",
-     "base"
+     "base",
+     "unordered"
     ],
     "title": "NotePosition",
     "type": "string"
@@ -728,12 +730,25 @@
        }
       ],
       "title": "Next Cursor"
+     },
+     "total": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Items matching the filters, where the endpoint counts them",
+      "title": "Total"
      }
     },
     "required": [
      "limit",
      "next_cursor",
-     "has_more"
+     "has_more",
+     "total"
     ],
     "title": "PageInfo",
     "type": "object"
@@ -1208,12 +1223,21 @@
       },
       "title": "Top",
       "type": "array"
+     },
+     "unordered": {
+      "description": "Notes the source lists without placing them in top, heart or base",
+      "items": {
+       "$ref": "#/components/schemas/PyramidNote"
+      },
+      "title": "Unordered",
+      "type": "array"
      }
     },
     "required": [
      "top",
      "heart",
-     "base"
+     "base",
+     "unordered"
     ],
     "title": "Pyramid",
     "type": "object"

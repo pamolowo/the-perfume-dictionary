@@ -50,6 +50,7 @@ from app.seed.__main__ import accord_profile, load_reference
 # 0.53, Libre/Libre Intense 0.43), so 0.7 catches typos without flooding review with flankers.
 SIMILAR_NAME = 0.7
 POSITIONS = ("top", "heart", "base")
+ALL_POSITIONS = (*POSITIONS, "unordered")
 
 
 @dataclass
@@ -159,21 +160,24 @@ class Importer:
         if raw_conc and conc is None:
             problems.append(("unmapped_concentration", {"value": raw_conc}))
         pyramid = {pos: N.split_list(p.get(f"{pos}_notes", "")) for pos in POSITIONS}
+        # The source lists some perfumes' notes without splitting them into top/heart/base: keep them, unordered.
+        pyramid["unordered"] = [] if any(pyramid.values()) else N.split_list(p.get("notes", ""))
         if not any(pyramid.values()):
-            problems.append(("missing_pyramid", {"flat_notes": N.split_list(p.get("notes", ""))}))
-        unknown = [n for pos in POSITIONS for n in pyramid[pos] if n.lower() not in self.cat.material_by_name]
+            problems.append(("missing_pyramid", {}))
+        unknown = [n for pos in ALL_POSITIONS for n in pyramid[pos] if n.lower() not in self.cat.material_by_name]
         if unknown:
             problems.append(("unknown_note", {"notes": unknown}))
         segment = row.segment or (N.SEGMENTS.get(house["type"]) if house else None)
         norm = {
             "name": p["name"].strip(), "house_id": p.get("house_id"), "house": house["name"] if house else None,
             "country": N.COUNTRIES.get(house.get("country", "")) if house else None,
-            "segment": segment, "concentration": conc, "family": N.FAMILIES.get(p.get("family", "")),
+            "segment": segment, "concentration": conc,
+            "family": N.family(p.get("family", ""), p.get("secondary_family", "")),
             "provider_family": p.get("family"), "year": N.year(p.get("year", "")),
             "perfumers": N.split_list(p.get("perfumers", "")), "pyramid": pyramid,
             "description": (p.get("description") or "").strip() or None, "url": rec.url,
         }
-        if p.get("family") and norm["family"] is None:
+        if p.get("family") and p["family"] not in N.FAMILIES and p["family"] not in N.USE_SECONDARY:
             problems.append(("conflicting_value", {"field": "family", "value": p.get("family")}))
         return norm, problems
 
@@ -187,13 +191,18 @@ class Importer:
         if brand is None:
             return "new", None, None, None
         key = N.name_key(norm["name"])
+        # Perfumes this provider already identifies as different records are not near-duplicates of this one
+        # (Club de Nuit Intense Man / Woman): the near-duplicate check is for the same perfume from two sources.
+        same_provider = select(ExternalId.entity_id).where(ExternalId.provider == rec.provider,
+                                                           ExternalId.entity_type == "perfume")
         for p in self.db.scalars(select(Perfume).where(Perfume.brand_id == brand.id)):
             if N.name_key(p.name) == key and (p.concentration or None) == norm["concentration"]:
                 return "matched", p.id, 1.0, None
         folded = N.name_key(norm["name"]).replace("-", " ")
         sim = func.similarity(func.f_unaccent(Perfume.name), folded)
         best = self.db.execute(
-            select(Perfume.id, Perfume.name, sim.label("s")).where(Perfume.brand_id == brand.id)
+            select(Perfume.id, Perfume.name, sim.label("s")).where(Perfume.brand_id == brand.id,
+                                                                   Perfume.id.not_in(same_provider))
             .order_by(sim.desc()).limit(1)
         ).first()
         if best and best.s >= SIMILAR_NAME:
@@ -285,7 +294,7 @@ class Importer:
     def _accords_for(self, norm: dict) -> dict[str, int]:
         ref = {n["slug"]: n["accords"] for n in load_reference()["notes"]}
         weights: dict[str, dict[str, float]] = {}
-        for pos in POSITIONS:
+        for pos in ALL_POSITIONS:
             for n in norm["pyramid"][pos]:
                 m = self.cat.materials[self.cat.material_by_name[n.lower()]]
                 weights[n] = ref.get(slugify(m["name"])) or N.MATERIAL_FAMILIES.get(m["material_family"], ("", {}))[1]
@@ -314,7 +323,7 @@ class Importer:
         for link in list(perfume.accord_links):
             self.db.delete(link)
         self.db.flush()
-        for pos in POSITIONS:
+        for pos in ALL_POSITIONS:
             seen = set()
             for i, n in enumerate(norm["pyramid"][pos]):
                 note = self._note(ds, n)
@@ -340,7 +349,8 @@ class Importer:
         for fld, present in [("name", True), ("brand", True), ("concentration", norm["concentration"]),
                              ("release_year", norm["year"]), ("perfumers", norm["perfumers"]),
                              ("notes.top", norm["pyramid"]["top"]), ("notes.heart", norm["pyramid"]["heart"]),
-                             ("notes.base", norm["pyramid"]["base"]), ("family", norm["family"]),
+                             ("notes.base", norm["pyramid"]["base"]),
+                             ("notes.unordered", norm["pyramid"]["unordered"]), ("family", norm["family"]),
                              ("description", norm["description"])]:
             if present:
                 self._cite(ds, "perfume", perfume.id, fld, rec.url)
@@ -352,7 +362,7 @@ class Importer:
         hp = self.house_pages_source()
         when = datetime.combine(date.fromisoformat(row.verified_on.strip()), datetime.min.time(), tzinfo=UTC)
         present = {"name": True, "brand": True, "concentration": norm["concentration"], "release_year": norm["year"],
-                   "perfumers": norm["perfumers"], **{f"notes.{p}": norm["pyramid"][p] for p in POSITIONS}}
+                   "perfumers": norm["perfumers"], **{f"notes.{p}": norm["pyramid"][p] for p in ALL_POSITIONS}}
         for fld in fields:
             if not present.get(fld):
                 continue

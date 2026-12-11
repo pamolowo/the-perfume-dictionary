@@ -1,0 +1,62 @@
+# Catalogue sync sources (ADR 0010). `make catalogue-sources` shows which may run and why not.
+#
+# Rules the tool enforces before a source runs:
+#   • enabled = true needs terms_url (https) and terms_checked_at — the date a person read the source's terms.
+#   • Only CC0 fact sources (kind = "wikidata") may write facts, and only those listed in `writes`.
+#     Every other kind only creates *leads*: a title and a link for a person to look at. Leads never change the catalogue.
+#   • page_watch also needs `permission` (where the site's terms allow automated checks) and `link_pattern`;
+#     robots.txt is checked on every run, and the first run only records what's already there.
+#   • feed and page_watch requests are https-only, identify themselves, wait min_interval_seconds between requests to
+#     the same site, use ETag/Last-Modified, and stop on HTTP 429.
+# Never add sources whose terms forbid automated access or reuse (Fragrantica, Parfumo, Basenotes, retailer sites
+# outside an affiliate agreement, …).
+
+[[source]]
+key = "scento"
+name = "Scento Perfume Database (dataset on GitHub)"
+kind = "dataset_snapshot"
+enabled = true
+url = "https://github.com/Scento-com/perfume-dataset"
+licence = "CC BY 4.0"
+terms_url = "https://github.com/Scento-com/perfume-dataset/blob/086769ecf1add770ea6646bd4d88d39f0e7cddeb/README.md"
+terms_checked_at = 2026-11-29
+lock_key = "scento"
+# New data → a lead. Bringing it in stays a reviewed import: bump sources.lock.json, `draft`, dry-run, publish.
+
+[[source]]
+key = "wikidata"
+name = "Wikidata (query service)"
+kind = "wikidata"
+enabled = true
+url = "https://query.wikidata.org/sparql"
+licence = "CC0 1.0"
+terms_url = "https://www.wikidata.org/wiki/Wikidata:Licensing"
+terms_checked_at = 2026-12-11
+permission = "Structured data is CC0; follow the Wikimedia User-Agent and robot policies (descriptive UA, no parallel requests)."
+writes = ["release_year", "perfumers"]
+new_perfume_since_years = 2   # Wikidata perfumes of our houses launched this recently and not in the dictionary → leads
+min_interval_seconds = 5
+
+# ── Templates: copy, fill in, read the site's terms, then set enabled = true ─────────────────────────────────────
+[[source]]
+key = "example-press-feed"
+name = "A brand newsroom or beauty-industry press-release feed (RSS/Atom)"
+kind = "feed"
+enabled = false
+url = "https://example.com/press/feed.xml"
+terms_url = ""
+# brand = "dior"          # set when every item is about one house; otherwise house names are found in headlines
+# keywords = ["launch", "new fragrance"]
+min_interval_seconds = 10
+
+[[source]]
+key = "example-house-launches"
+name = "A perfume house's own 'new fragrances' page"
+kind = "page_watch"
+enabled = false
+url = "https://example.com/fragrance/new"
+brand = "example-house"
+link_pattern = "/fragrance/[^/]+$"
+terms_url = ""
+permission = ""           # e.g. "Terms §4 allow automated access for non-commercial indexing; robots.txt allows /fragrance/"
+min_interval_seconds = 30

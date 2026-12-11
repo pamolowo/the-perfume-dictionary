@@ -28,9 +28,10 @@ export default function Home() {
 
       <section aria-labelledby="new-h" className="space-y-4">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 id="new-h" className="font-display text-3xl font-semibold">Newest in the dictionary</h2>
-          <Link href="/perfumes?sort=-release_year" className="text-sm underline underline-offset-4 hover:text-accent">All perfumes</Link>
+          <h2 id="new-h" className="font-display text-3xl font-semibold">Latest releases</h2>
+          <Link href="/perfumes?sort=-release_year&year_from=1900" className="text-sm underline underline-offset-4 hover:text-accent">All by launch year</Link>
         </div>
+        <p className="text-sm text-muted">The most recent launches among perfumes whose launch year is recorded and sourced.</p>
         <Suspense fallback={<ListSkeleton rows={6} label="Loading perfumes" />}>
           <Newest />
         </Suspense>
@@ -57,9 +58,13 @@ export default function Home() {
 }
 
 async function Newest() {
-  const res = await loadOptional(api.GET("/api/v1/perfumes", { params: { query: { sort: "-release_year", limit: 6 } } }));
+  // Only perfumes with a recorded launch year: an undated perfume isn't a "latest release".
+  const res = await loadOptional(
+    api.GET("/api/v1/perfumes", { params: { query: { sort: "-release_year", year_from: 1900, limit: 6 } } }),
+  );
   if (!res) return <p className="text-sm text-muted">Perfumes couldn&apos;t be loaded right now.</p>;
-  return <PerfumeList perfumes={res.data} label="Newest perfumes" />;
+  if (res.data.length === 0) return <p className="text-sm text-muted">No launch years recorded yet.</p>;
+  return <PerfumeList perfumes={res.data} label="Latest releases" />;
 }
 
 async function Accords() {

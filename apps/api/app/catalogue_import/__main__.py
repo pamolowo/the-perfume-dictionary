@@ -3,6 +3,7 @@
   python -m app.catalogue_import run --batch 1                 # dry run: stage, match, report; catalogue untouched
   python -m app.catalogue_import run --batch 1 --publish       # publish approved, checked, review-free records
   python -m app.catalogue_import run --batch 1 --publish --skip-house-check   # ...including unchecked ones
+  python -m app.catalogue_import draft --batch 2 [--approve-by NAME]   # add every eligible record not yet listed
   python -m app.catalogue_import checklist --batch 1           # what to check on each house's page
   python -m app.catalogue_import verify M0001 --url https://... --by "name" [--fields name,concentration,notes]
   python -m app.catalogue_import review                        # list open review items
@@ -92,6 +93,27 @@ def cmd_verify(args) -> int:
     return 0
 
 
+def cmd_draft(args) -> int:
+    """Append every eligible perfume of the pinned dataset that the manifest doesn't list yet, as one batch."""
+    src = load_lock("scento")
+    cat = ScentoDataset(materialise(src, Path(args.dataset_dir) if args.dataset_dir else None)).load()
+    path = Path(args.manifest)
+    rows = M.read(path) if path.exists() else []
+    taken = {r["scento_id"] for r in rows}
+    start = max((int(r["manifest_id"][1:]) for r in rows), default=0) + 1
+    unlimited = {seg: 10**6 for seg in ("designer", "niche", "middle_eastern", "affordable")}
+    new = M.draft(cat, str(args.batch), unlimited, unlimited, taken, start_id=start)
+    if args.approve_by:
+        for r in new:
+            r["status"] = "approved"
+            r["notes"] = f"{r['notes']}; approved by {args.approve_by} (all eligible records)"
+    skipped = [r.external_id for r in cat.perfumes.values() if r.external_id not in taken and not M.eligible(r)]
+    M.write(rows + new, path)
+    print(f"batch {args.batch}: {len(new)} added ({'approved' if args.approve_by else 'proposed'}), "
+          f"{len(skipped)} not eligible{': ' + ', '.join(skipped[:10]) if skipped else ''}")
+    return 0
+
+
 def cmd_checklist(args) -> int:
     src = load_lock("scento")
     cat = ScentoDataset(materialise(src, Path(args.dataset_dir) if args.dataset_dir else None)).load()
@@ -133,6 +155,11 @@ def main(argv: list[str] | None = None) -> int:
     v = sub.add_parser("review")
     v.add_argument("--decide", nargs=2, metavar=("ID", "VERDICT"))
     v.add_argument("--by")
+    d = sub.add_parser("draft")
+    d.add_argument("--batch", required=True)
+    d.add_argument("--approve-by", help="owner name: mark the drafted rows approved (owner decision)")
+    d.add_argument("--manifest", default=str(DATA_DIR / "manifest.csv"))
+    d.add_argument("--dataset-dir")
     c = sub.add_parser("checklist")
     c.add_argument("--batch", required=True)
     c.add_argument("--manifest", default=str(DATA_DIR / "manifest.csv"))
@@ -147,7 +174,9 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--note")
     f.add_argument("--manifest", default=str(DATA_DIR / "manifest.csv"))
     args = p.parse_args(argv)
-    return {"run": cmd_run, "review": cmd_review, "checklist": cmd_checklist, "verify": cmd_verify}[args.cmd](args)
+    commands = {"run": cmd_run, "review": cmd_review, "checklist": cmd_checklist, "draft": cmd_draft,
+                "verify": cmd_verify}
+    return commands[args.cmd](args)
 
 
 if __name__ == "__main__":

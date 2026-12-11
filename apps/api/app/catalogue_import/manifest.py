@@ -17,7 +17,8 @@ FIELDS = ["manifest_id", "segment", "brand", "perfume", "concentration", "priori
           "brand_page_url", "verified_fields", "verified_by", "verified_on", "verification_note"]
 
 # Facts a person can confirm on a house's page. "notes" is shorthand for the whole pyramid.
-VERIFIABLE = ("name", "brand", "concentration", "release_year", "perfumers", "notes.top", "notes.heart", "notes.base")
+VERIFIABLE = ("name", "brand", "concentration", "release_year", "perfumers", "notes.top", "notes.heart", "notes.base",
+              "notes.unordered")
 NOT_A_HOUSE_PAGE = ("scento.com", "fragrantica.", "parfumo.", "basenotes.", "wikipedia.org", "wikidata.org",
                     "amazon.", "ebay.")
 
@@ -43,8 +44,9 @@ def segment_of(cat: Catalogue, house_id: str) -> str | None:
 def eligible(rec) -> bool:
     p = rec.payload
     conc = (p.get("concentration") or "").strip()
-    return all(p.get(f"{pos}_notes", "").strip() for pos in ("top", "heart", "base")) and (
-        not conc or conc in N.CONCENTRATIONS)
+    has_notes = all(p.get(f"{pos}_notes", "").strip() for pos in ("top", "heart", "base")) or bool(
+        (p.get("notes") or "").strip())
+    return has_notes and (not conc or conc in N.CONCENTRATIONS)
 
 
 def draft(cat: Catalogue, batch: str, quotas: dict[str, int], caps: dict[str, int], taken: set[str],
@@ -81,7 +83,7 @@ def draft(cat: Catalogue, batch: str, quotas: dict[str, int], caps: dict[str, in
 def expand_fields(raw: str) -> list[str]:
     out: list[str] = []
     for f in (x.strip() for x in raw.replace(";", ",").split(",")):
-        for g in ([f"notes.{p}" for p in ("top", "heart", "base")] if f == "notes" else [f] if f else []):
+        for g in ([f"notes.{p}" for p in ("top", "heart", "base", "unordered")] if f == "notes" else [f] if f else []):
             if g not in out:
                 out.append(g)
     return out

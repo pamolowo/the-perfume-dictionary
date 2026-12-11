@@ -9,7 +9,7 @@ from app.catalogue_import.pipeline import Outcome
 from app.catalogue_import.sources import PinnedSource
 from app.models import ExternalId, FactSource, ImportRun, Perfume
 
-REQUIRED_FACTS = ("name", "brand", "notes.top", "notes.heart", "notes.base")
+REQUIRED_FACTS = ("name", "brand", "notes.top", "notes.heart", "notes.base", "notes.unordered")
 TARGETS = {"designer": 250, "niche": 200, "middle_eastern": 200, "affordable": 100}
 
 

@@ -40,28 +40,31 @@ Terraform; Prometheus/Grafana/Loki/OpenTelemetry; pytest, Vitest, Playwright.
 22. The seed loads SYNTHETIC data: local, CI and previews only — never production.
 23. Search engines index nothing unless ALLOW_INDEXING=true (production with real data only); fictional
     records are always noindex and never in the sitemap.
-24. Real catalogue data enters only through `python -m app.catalogue_import` from a source with a completed
+24. Update sources live in `data/catalogue/sources.toml`. Never enable one without its terms read and recorded;
+    only CC0 sources write facts; feeds and house pages only create leads. Never write scrapers for sites whose terms
+    forbid automated access or reuse.
+25. Real catalogue data enters only through `python -m app.catalogue_import` (or CC0 facts via `app.catalogue_sync`) from a source with a completed
     checklist in `docs/licences/`, for manifest rows the owner approved. The house-page check is deferred
     by the owner (`--skip-house-check`); never remove that flag or mark records verified without the owner.
     Claude never fills in `verified_by`. Never hand-insert real records; never
     fabricate a fact; every published fact gets a `fact_sources` row.
-25. No paid infrastructure without owner approval (ADR 0007). Vercel Hobby is non-commercial: leave it before
+26. No paid infrastructure without owner approval (ADR 0007). Vercel Hobby is non-commercial: leave it before
     adding affiliate links, ads or other monetisation.
 
 ## Product source of truth
 `docs/prd/PRD-v3.md` (PRD v3.0). Phase plan: `docs/implementation-roadmap.md`. Decisions: `docs/decisions/`.
 
 ## AI rules (PRD v3)
-26. Mixer weights are virtual preference weights, never chemical formulation percentages.
-27. Never present predicted longevity, sillage or layering results as measured performance or chemical behaviour.
-28. LLM explanations may only use retrieved catalogue facts and computed results; always keep a deterministic fallback.
-29. Ranking changes require evaluation against human relevance judgements and a regression run.
+27. Mixer weights are virtual preference weights, never chemical formulation percentages.
+28. Never present predicted longevity, sillage or layering results as measured performance or chemical behaviour.
+29. LLM explanations may only use retrieved catalogue facts and computed results; always keep a deterministic fallback.
+30. Ranking changes require evaluation against human relevance judgements and a regression run.
 
 ## Similar Perfumes rules (ADR 0006) — never "dupe" / "inspired by"; launch after legal sign-off
-30. Never use "dupe", "clone", "smells like" or "inspired by" labels. Results are algorithmic suggestions with
+31. Never use "dupe", "clone", "smells like" or "inspired by" labels. Results are algorithmic suggestions with
     score, model version and confidence.
-31. Price filters and orders alternatives; it is never evidence of scent similarity.
-32. Sponsored placements are separate from organic rankings and never alter similarity scores or labels.
+32. Price filters and orders alternatives; it is never evidence of scent similarity.
+33. Sponsored placements are separate from organic rankings and never alter similarity scores or labels.
 
 ## API
 All public endpoints live under `/api/v1`. Breaking changes need `/api/v2`.

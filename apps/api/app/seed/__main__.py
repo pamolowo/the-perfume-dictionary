@@ -8,7 +8,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
@@ -32,7 +32,7 @@ from app.seed import fixtures as fx
 
 REFERENCE = Path(__file__).resolve().parent.parent / "data" / "note_reference.json"
 # Base notes linger, top notes fade: weight their contribution to a perfume's accord profile accordingly.
-POSITION_WEIGHT = {"top": 0.7, "heart": 1.0, "base": 1.3}
+POSITION_WEIGHT = {"top": 0.7, "heart": 1.0, "base": 1.3, "unordered": 1.0}
 MIN_ACCORD_STRENGTH = 15
 log = logging.getLogger("seed")
 
@@ -64,7 +64,17 @@ def accord_profile(pyramid: dict[str, list[str]], note_accords: dict[str, dict[s
     return {k: v for k, v in scaled.items() if v >= MIN_ACCORD_STRENGTH}
 
 
-def seed(db: Session) -> dict:
+def remove_samples(db: Session) -> dict:
+    """Delete the fictional sample catalogue (perfumes, houses, perfumers marked is_synthetic). Real records and the
+    reference notes/accords are untouched; `make seed` loads the samples again."""
+    counts = {}
+    for model in (Perfume, Perfumer, Brand):
+        counts[model.__tablename__] = db.execute(delete(model).where(model.is_synthetic.is_(True))).rowcount
+    db.commit()
+    return {"removed": counts}
+
+
+def seed(db: Session, samples: bool = True) -> dict:
     ref = load_reference()
     synth = _get_or_create(db, DataSource, fx.SYNTHETIC_SOURCE["slug"],
                            **{k: v for k, v in fx.SYNTHETIC_SOURCE.items() if k != "slug"})
@@ -87,6 +97,9 @@ def seed(db: Session) -> dict:
                 existing.add(alias_slug)
     db.flush()
     note_accords = {n["slug"]: n["accords"] for n in ref["notes"]}
+    if not samples:
+        db.commit()
+        return {"samples": "skipped (SEED_SAMPLES=false)", "notes": db.scalar(select(func.count()).select_from(Note))}
 
     brands = {slug: _get_or_create(db, Brand, slug, name=name, country=country, data_source_id=synth.id,
                                    is_synthetic=True) for name, slug, country in fx.BRANDS}
@@ -125,12 +138,17 @@ def seed(db: Session) -> dict:
 def main() -> int:
     from app.db import SessionLocal
 
-    env = get_settings().environment
-    if env == "production" and "--allow-production" not in sys.argv:
+    settings = get_settings()
+    env = settings.environment
+    if "--remove-samples" in sys.argv:
+        with SessionLocal() as session:
+            print(json.dumps(remove_samples(session)))
+        return 0
+    if env == "production" and settings.seed_samples and "--allow-production" not in sys.argv:
         print("Refusing to load SYNTHETIC fixtures into production (pass --allow-production to override).")
         return 2
     with SessionLocal() as session:
-        print(json.dumps(seed(session)))
+        print(json.dumps(seed(session, samples=settings.seed_samples)))
     return 0
 
 

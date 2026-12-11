@@ -29,6 +29,8 @@ describe("format helpers", () => {
 
   it("names countries and falls back to the code", () => {
     expect(countryName("IT")).toBe("Italy");
+    expect(countryName("SE")).toBe("Sweden");
+    expect(countryName("AE")).toBe("United Arab Emirates");
     expect(countryName("ZZ")).toBe("ZZ");
     expect(countryName(null)).toBeNull();
   });

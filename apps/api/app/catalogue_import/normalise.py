@@ -5,6 +5,7 @@ from app.core.text import slugify
 CONCENTRATIONS = {
     "eau-de-parfum": "edp", "eau-de-toilette": "edt", "eau-de-cologne": "edc", "extrait": "extrait",
     "parfum": "parfum", "cologne": "cologne", "body-mist": "body_mist", "perfume-oil": "oil",
+    "elixir": "elixir",
 }
 
 COUNTRIES = {
@@ -20,10 +21,22 @@ SEGMENTS = {"designer": "designer", "niche": "niche", "heritage": "niche", "arti
 # Scento's 14 families → our 8 (an editorial mapping, documented in ADR 0008).
 FAMILIES = {
     "Sunlit Citrus": "fresh", "Green Leaf": "fresh", "Salt & Mineral": "fresh",
-    "Petal Garden": "floral", "White Bloom": "floral", "Powder Veil": "floral", "Orchard Fruit": "floral",
-    "Skin Musk": "floral", "Spice Route": "amber", "Amber & Resin": "amber", "Oud Court": "amber",
+    "Petal Garden": "floral", "White Bloom": "floral", "Powder Veil": "floral",
+    "Spice Route": "amber", "Amber & Resin": "amber", "Oud Court": "amber",
     "Wood & Root": "woody", "Velvet Sweet": "gourmand", "Smoke & Leather": "leather",
 }
+
+# Scento families with no counterpart among our 8 (fruity, skin musks): we use the perfume's secondary family, and
+# leave the family empty if there is none. Correction 2026-12-11: these were wrongly mapped to floral (Aventus).
+USE_SECONDARY = {"Orchard Fruit", "Skin Musk"}
+
+
+def family(primary: str, secondary: str) -> str | None:
+    primary, secondary = (primary or "").strip(), (secondary or "").strip()
+    if primary in USE_SECONDARY:
+        return FAMILIES.get(secondary)
+    return FAMILIES.get(primary)
+
 
 # Scento material families → (our note family, accord keys the material contributes to). Used for new notes and
 # for deriving accords; existing reference notes keep their own, more specific accord weights.

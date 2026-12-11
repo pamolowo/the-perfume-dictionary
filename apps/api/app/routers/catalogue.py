@@ -49,11 +49,11 @@ def list_perfumes(
     limit: Limit = 20,
     cursor: str | None = None,
 ):
-    rows, nxt = catalogue.list_perfumes(
-        db, q=q, brand=brand, note=note, family=family, perfumer=perfumer, accord=accord,
-        concentration=concentration.value if concentration else None,
-        year_from=year_from, year_to=year_to, sort=sort, limit=limit, cursor=cursor)
-    return {"data": rows, "page": {"limit": limit, "next_cursor": nxt, "has_more": nxt is not None}}
+    filters = dict(q=q, brand=brand, note=note, family=family, perfumer=perfumer, accord=accord,
+                   concentration=concentration.value if concentration else None, year_from=year_from, year_to=year_to)
+    rows, nxt = catalogue.list_perfumes(db, **filters, sort=sort, limit=limit, cursor=cursor)
+    return {"data": rows, "page": {"limit": limit, "next_cursor": nxt, "has_more": nxt is not None,
+                                   "total": catalogue.count_perfumes(db, **filters)}}
 
 
 @router.get("/perfumes/{id_or_slug}", response_model=PerfumeDetail, tags=["perfumes"], summary="Perfume profile")

@@ -90,6 +90,8 @@ class Pyramid(ORM):
     top: list[PyramidNote] = Field(default_factory=list)
     heart: list[PyramidNote] = Field(default_factory=list)
     base: list[PyramidNote] = Field(default_factory=list)
+    unordered: list[PyramidNote] = Field(
+        default_factory=list, description="Notes the source lists without placing them in top, heart or base")
 
 
 class PerfumeAccordOut(ORM):

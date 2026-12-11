@@ -5,6 +5,33 @@ versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added — catalogue sync (keeping the dictionary current)
+- `data/catalogue/sources.toml`: every update source with terms, licence and an on/off switch; rules enforced
+  before a source runs (`make catalogue-sources`).
+- Wikidata (CC0): fills missing launch years and perfumers for perfumes we have, cited, never overwriting; recent
+  Wikidata perfumes of our houses and disagreements become leads.
+- Watchers that only create leads: new Scento snapshots, press-release feeds (RSS/Atom), a house's own launches page
+  (robots.txt, ETag/Last-Modified, rate limits, baseline on first run).
+- `make catalogue-sync`, `make catalogue-leads`; migration 0004 (`catalogue_leads`, `source_states`); ADR 0010.
+  38 new tests (145 API tests).
+
+### Added — Phase 1.6: full catalogue
+- All 1,479 perfumes of the pinned open dataset (batch 2, approved by the owner), 160 houses; `draft` command to add
+  every eligible record of a new snapshot as one batch.
+- Notes listed without a pyramid (91 perfumes) are kept as unordered notes and shown as a plain list; `Elixir`
+  concentration (migration 0003, expand-only).
+- Home page "Latest releases": newest perfumes with a sourced launch year. Lists say "Showing 18 of 1,479".
+  Perfume pages show the concentration. API list responses include `page.total`.
+- `make remove-samples`; local stack loads no fictional samples by default (`SEED_SAMPLES`).
+- Roadmap: user reviews, perfume blog, perfume mixing wheel AI, scent profile.
+
+### Fixed
+- Families: Scento "Orchard Fruit"/"Skin Musk" were mapped to Floral (Aventus); now the secondary family is used.
+- Concentration filter ignored imported perfumes (it only looked at bottle variants).
+- Same-source perfumes with close names (Man / Woman flankers) no longer go to review.
+- Dev dependencies: cross-spawn (critical, Windows) and minimatch updated (`npm audit`: 0).
+
+
 ### Added — Phase 1.5: real catalogue pipeline (batch 1 drafted, awaiting approval)
 - Migration 0002 (expand-only): external IDs, per-fact sources, brand aliases, factual perfume relations ("inspired by"
   rejected by the database), import runs, staging records, review queue; brand segment, perfume concentration and

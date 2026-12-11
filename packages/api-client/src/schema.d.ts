@@ -384,7 +384,7 @@ export interface components {
          * Concentration
          * @enum {string}
          */
-        Concentration: "extrait" | "parfum" | "edp" | "edt" | "edc" | "cologne" | "body_mist" | "oil" | "other";
+        Concentration: "extrait" | "parfum" | "edp" | "edt" | "edc" | "cologne" | "body_mist" | "oil" | "elixir" | "other";
         /** DataSourceOut */
         DataSourceOut: {
             /** Access Method */
@@ -536,7 +536,7 @@ export interface components {
          * NotePosition
          * @enum {string}
          */
-        NotePosition: "top" | "heart" | "base";
+        NotePosition: "top" | "heart" | "base" | "unordered";
         /** PageInfo */
         PageInfo: {
             /**
@@ -548,6 +548,11 @@ export interface components {
             limit: number;
             /** Next Cursor */
             next_cursor: string | null;
+            /**
+             * Total
+             * @description Items matching the filters, where the endpoint counts them
+             */
+            total: number | null;
         };
         /** Page[BrandOut] */
         Page_BrandOut_: {
@@ -695,6 +700,11 @@ export interface components {
             heart: components["schemas"]["PyramidNote"][];
             /** Top */
             top: components["schemas"]["PyramidNote"][];
+            /**
+             * Unordered
+             * @description Notes the source lists without placing them in top, heart or base
+             */
+            unordered: components["schemas"]["PyramidNote"][];
         };
         /** PyramidNote */
         PyramidNote: {
