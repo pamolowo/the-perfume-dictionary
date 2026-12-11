@@ -31,6 +31,7 @@ class Concentration(enum.StrEnum):
     cologne = "cologne"
     body_mist = "body_mist"
     oil = "oil"
+    elixir = "elixir"
     other = "other"
 
 
@@ -38,6 +39,7 @@ class NotePosition(enum.StrEnum):
     top = "top"
     heart = "heart"
     base = "base"
+    unordered = "unordered"  # the source lists the notes without placing them in the pyramid
 
 
 def _enum(e: type[enum.Enum], name: str) -> Enum:
