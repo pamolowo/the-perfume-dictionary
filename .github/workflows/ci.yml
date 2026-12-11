@@ -52,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: "${{ env.PYTHON_VERSION }}" }
@@ -84,7 +84,7 @@ jobs:
           test "$(docker compose ps -a seed --format '{{.ExitCode}}')" = "0"
           curl -sf "localhost:8000/api/v1/perfumes?limit=100" | python3 -c "import json,sys; assert len(json.load(sys.stdin)['data']) == 24"
         env: { GIT_SHA: "${{ github.sha }}", SEED_SAMPLES: "true" }
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
       - run: npm ci && npx playwright install --with-deps chromium
       - name: End-to-end tests against the real images
@@ -143,5 +143,5 @@ jobs:
           format: sarif
           output: trivy.sarif
       - if: always() && github.event.repository.visibility == 'public'
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with: { sarif_file: trivy.sarif }
