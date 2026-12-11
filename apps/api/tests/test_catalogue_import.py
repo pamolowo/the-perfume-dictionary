@@ -51,7 +51,7 @@ def perfume(pid, name, house="maison-exemplaire", conc="eau-de-parfum", top="Ber
 PERFUMES = [
     perfume("rose-noir", "Rose Noir", rank="3", year="2019", perfumers="Ada Fixture"),
     perfume("oud-imaginaire", "Oud Imaginaire", house="dar-fictif", top="Bergamot", heart="Rose", base="Oud", rank="5"),
-    perfume("elixir-test", "Elixir Test", conc="elixir", rank="7"),
+    perfume("odd-conc", "Odd Concentration", conc="eau-fraiche", rank="7"),
     perfume("no-pyramid", "No Pyramid", top="", heart="", base="", rank="9"),
     perfume("orphan", "Orphan", house="unknown-house", rank="11"),
 ]
@@ -125,7 +125,7 @@ def test_pinned_files_are_checksum_verified(tmp_path):
 
 
 @pytest.mark.parametrize(("raw", "ours"), [("eau-de-parfum", "edp"), ("eau-de-toilette", "edt"), ("extrait", "extrait"),
-                                            ("elixir", None), ("", None)])
+                                            ("eau-fraiche", None), ("elixir", "elixir"), ("", None)])
 def test_concentrations_map_or_stay_unmapped(raw, ours):
     assert N.CONCENTRATIONS.get(raw) == ours
 
@@ -136,9 +136,10 @@ def test_year_accepts_only_plausible_years():
     assert N.year("19") is None
 
 
-def test_every_scento_family_maps_to_one_of_ours():
+def test_every_scento_family_maps_to_one_of_ours_or_uses_the_secondary():
     ours = {"fresh", "floral", "amber", "woody", "gourmand", "chypre", "fougere", "leather"}
-    assert len(N.FAMILIES) == 14 and set(N.FAMILIES.values()) <= ours
+    assert len(N.FAMILIES) + len(N.USE_SECONDARY) == 14 and not set(N.FAMILIES) & N.USE_SECONDARY
+    assert set(N.FAMILIES.values()) <= ours
 
 
 def test_manual_records_must_cite_an_https_page(tmp_path):
@@ -159,7 +160,7 @@ def test_manifest_draft_follows_the_rule(tmp_path):
     cat = ScentoDataset(materialise(load_lock("scento", lock), tmp_path / "ds")).load()
     drafted = M.draft(cat, "1", {"designer": 3, "middle_eastern": 1}, {"designer": 2, "middle_eastern": 1}, set())
     designer = [r["scento_id"] for r in drafted if r["segment"] == "designer"]
-    assert designer == ["rose-noir", "ex-0"]  # best known first, house cap 2, elixir/no-pyramid/orphan excluded
+    assert designer == ["rose-noir", "ex-0"]  # best first, house cap 2; odd conc/no notes/orphan out
     assert [r["scento_id"] for r in drafted if r["segment"] == "middle_eastern"] == ["oud-imaginaire"]
     assert {r["status"] for r in drafted} == {"proposed"}
     again = M.draft(cat, "2", {"designer": 3}, {"designer": 3}, {r["scento_id"] for r in drafted})
@@ -208,7 +209,7 @@ def test_notes_resolve_through_existing_aliases(db, importer):
     assert db.scalar(select(func.count()).select_from(Note).where(Note.slug.like("oud%"))) == 1
 
 
-@pytest.mark.parametrize(("sid", "reason"), [("elixir-test", "unmapped_concentration"),
+@pytest.mark.parametrize(("sid", "reason"), [("odd-conc", "unmapped_concentration"),
                                              ("no-pyramid", "missing_pyramid"), ("orphan", "unknown_house")])
 def test_problems_go_to_review_and_are_never_published(db, importer, sid, reason):
     from app.models import ExternalId, ReviewItem
@@ -218,21 +219,34 @@ def test_problems_go_to_review_and_are_never_published(db, importer, sid, reason
     assert not db.scalar(select(ExternalId).where(ExternalId.external_id == sid))
 
 
-def test_a_near_duplicate_name_is_sent_to_review_not_merged(db, importer, tmp_path):
-    importer.run(rows(("rose-noir", "designer")), "1", "publish")
-    lock = write_dataset(tmp_path / "ds2", [perfume("rose-noire", "Rose Noire", rank="4")])
-    src = load_lock("scento", lock)
-    second = Importer(db, src, ScentoDataset(materialise(src, tmp_path / "ds2")).load())
-    _, out = second.run(rows(("rose-noire", "designer")), "1", "publish")
+def test_a_near_duplicate_from_another_source_is_sent_to_review_not_merged(db, importer):
+    from app.models import Brand
+
+    brand = Brand(name="Maison Exemplaire", slug="maison-exemplaire", is_synthetic=False)
+    db.add(brand)
+    db.flush()
+    db.add(Perfume(name="Rose Noire", slug="maison-exemplaire-rose-noire", brand_id=brand.id, is_synthetic=False))
+    db.flush()
+    _, out = importer.run(rows(("rose-noir", "designer")), "1", "publish")
     assert out[0].status == "review" and out[0].reasons == ["ambiguous_match"]
+
+
+def test_close_names_the_source_lists_separately_are_both_published(db, tmp_path):
+    pair = [perfume("cni-man", "Club Intense Man", rank="1"), perfume("cni-woman", "Club Intense Woman", rank="2")]
+    lock = write_dataset(tmp_path / "pair", pair)
+    src = load_lock("scento", lock)
+    imp = Importer(db, src, ScentoDataset(materialise(src, tmp_path / "pair")).load())
+    assert db.scalar(text("SELECT similarity('Club Intense Man', 'club intense woman')")) >= 0.7
+    _, out = imp.run(rows(("cni-man", "designer"), ("cni-woman", "designer")), "1", "publish")
+    assert [o.status for o in out] == ["published", "published"]
 
 
 def test_an_approved_review_item_lets_the_record_through(db, importer):
     from app.models import Perfume, ReviewItem
-    importer.run(rows(("elixir-test", "designer")), "1", "publish")
+    importer.run(rows(("odd-conc", "designer")), "1", "publish")
     item = db.scalar(select(ReviewItem).where(ReviewItem.reason == "unmapped_concentration"))
     item.status, item.decided_by = "approved", "owner"
-    _, out = importer.run(rows(("elixir-test", "designer")), "1", "publish")
+    _, out = importer.run(rows(("odd-conc", "designer")), "1", "publish")
     assert out[0].status == "published"
     assert db.scalar(select(Perfume.concentration).where(Perfume.name == "Elixir Test")) is None  # left unrecorded
 
@@ -264,7 +278,7 @@ def test_perfume_detail_exposes_sources_and_licence(db, importer):
 
 
 def test_report_states_checks_and_attribution(db, importer):
-    run, out = importer.run(rows(("rose-noir", "designer"), ("elixir-test", "designer")), "1", "publish")
+    run, out = importer.run(rows(("rose-noir", "designer"), ("odd-conc", "designer")), "1", "publish")
     report = render(db, run, importer.src, out)
     assert "Attribution required: Fixture" in report
     assert "missing a citation for a required fact: **0**" in report
@@ -332,7 +346,7 @@ def test_verify_command_records_the_check_in_the_manifest(tmp_path):
                  "--manifest", str(path)]) == 0
     row = M.read(path)[0]
     assert (row["verified_by"], row["verified_on"]) == ("me", "2026-11-02")
-    assert row["verified_fields"] == "name,concentration,notes.top,notes.heart,notes.base"
+    assert row["verified_fields"] == "name,concentration,notes.top,notes.heart,notes.base,notes.unordered"
 
 
 def test_amouage_counts_as_middle_eastern():
@@ -359,3 +373,68 @@ def test_skipping_still_refuses_unapproved_rows_and_keeps_valid_checks(db, impor
     importer.run(rows(("rose-noir", "designer")), "1", "publish", require_check=False)
     p = db.scalar(select(Perfume).where(Perfume.name == "Rose Noir"))
     assert p.last_verified_at is not None
+
+
+# ── full catalogue (2026-12-11) ───────────────────────────────────────────────────────────────────────────────
+def _one(db, tmp_path, rec, **kw):
+    lock = write_dataset(tmp_path / rec["id"], [rec])
+    src = load_lock("scento", lock)
+    imp = Importer(db, src, ScentoDataset(materialise(src, tmp_path / rec["id"])).load())
+    run, out = imp.run(rows((rec["id"], "designer")), "1", "publish", require_check=False)
+    return imp, run, out
+
+
+def test_notes_without_a_pyramid_are_published_unordered_and_cited(db, tmp_path):
+    from app.services.catalogue import perfume_detail_dict, pyramid_of
+
+    rec = perfume("flat", "Flat Notes", top="", heart="", base="")
+    rec["notes"] = "Bergamot; Rose; Sandalwood"
+    imp, _, out = _one(db, tmp_path, rec)
+    assert out[0].status == "published"
+    p = db.scalar(select(Perfume).where(Perfume.name == "Flat Notes"))
+    pyr = pyramid_of(p)
+    assert [n.name for n in pyr["unordered"]] == ["Bergamot", "Rose", "Sandalwood"] and not pyr["top"]
+    assert "notes.unordered" in {s["field"] for s in perfume_detail_dict(p, db)["sources"]}
+    assert p.accord_links  # accords still derived from the listed notes
+    assert not uncited_published(db, imp.src.key)
+
+
+def test_elixir_is_a_concentration(db, tmp_path):
+    _, _, out = _one(db, tmp_path, perfume("elx", "Some Elixir", conc="elixir"))
+    assert out[0].status == "published"
+    assert db.scalar(select(Perfume.concentration).where(Perfume.name == "Some Elixir")) == "elixir"
+
+
+@pytest.mark.parametrize(("primary", "secondary", "ours"), [
+    ("Orchard Fruit", "Wood & Root", "woody"), ("Orchard Fruit", "Sunlit Citrus", "fresh"),
+    ("Skin Musk", "Petal Garden", "floral"), ("Orchard Fruit", "", None), ("White Bloom", "", "floral")])
+def test_fruit_and_musk_families_use_the_secondary_family(primary, secondary, ours):
+    assert N.family(primary, secondary) == ours
+
+
+def test_a_fruity_perfume_without_secondary_family_is_published_unclassified(db, tmp_path):
+    rec = perfume("fruit", "Fruit Only")
+    rec["family"] = "Orchard Fruit"
+    _, _, out = _one(db, tmp_path, rec)
+    assert out[0].status == "published" and out[0].family is None
+
+
+def test_list_counts_and_filters_by_the_perfume_concentration(db, tmp_path):
+    from app.services.catalogue import count_perfumes, list_perfumes
+
+    _one(db, tmp_path, perfume("elx", "Some Elixir", conc="elixir"))
+    rows_, _ = list_perfumes(db, concentration="elixir", limit=50)
+    assert [p.name for p in rows_] == ["Some Elixir"]
+    assert count_perfumes(db, concentration="elixir") == 1
+    assert count_perfumes(db, q="some elixir") == 1
+
+
+def test_remove_samples_keeps_real_records(db, tmp_path):
+    from app.seed.__main__ import remove_samples, seed
+
+    seed(db)
+    _one(db, tmp_path, perfume("real", "Real One"))
+    assert db.scalar(select(func.count()).select_from(Perfume).where(Perfume.is_synthetic.is_(True))) > 0
+    remove_samples(db)
+    assert db.scalar(select(func.count()).select_from(Perfume).where(Perfume.is_synthetic.is_(True))) == 0
+    assert db.scalar(select(func.count()).select_from(Perfume).where(Perfume.name == "Real One")) == 1
