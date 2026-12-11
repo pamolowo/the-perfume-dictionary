@@ -8,7 +8,7 @@ import { api, load, loadOptional } from "@/lib/api";
 import { humanise } from "@/lib/format";
 
 const getNote = (slug: string) => api.GET("/api/v1/notes/{slug}", { params: { path: { slug } } });
-const TIER_TEXT = { top: "usually a top note", heart: "usually a heart note", base: "usually a base note" } as const;
+const TIER_TEXT: Partial<Record<string, string>> = { top: "usually a top note", heart: "usually a heart note", base: "usually a base note" };
 
 export async function generateMetadata({ params }: PageProps<"/notes/[slug]">): Promise<Metadata> {
   const n = await loadOptional(getNote((await params).slug));
@@ -34,7 +34,7 @@ async function Note({ params }: Pick<PageProps<"/notes/[slug]">, "params">) {
   return (
     <div className="space-y-10">
       <Breadcrumbs items={[{ name: "Notes", href: "/notes" }, { name: n.name, href: `/notes/${n.slug}` }]} />
-      <PageHeading eyebrow={`${humanise(n.family)} note${n.tier ? `, ${TIER_TEXT[n.tier]}` : ""}`} title={n.name}>
+      <PageHeading eyebrow={`${humanise(n.family)} note${n.tier && TIER_TEXT[n.tier] ? `, ${TIER_TEXT[n.tier]}` : ""}`} title={n.name}>
         {n.description}
         {n.aliases.length > 0 && <p className="text-base">Also known as {n.aliases.join(", ")}.</p>}
       </PageHeading>

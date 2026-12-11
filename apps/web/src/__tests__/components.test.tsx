@@ -25,9 +25,16 @@ describe("PerfumeList", () => {
 
 describe("NotePyramid", () => {
   it("links notes and says when a tier is empty", () => {
-    render(<NotePyramid notes={{ top: [{ slug: "bergamot", name: "Bergamot", family: "citrus" }], heart: [], base: [] }} />);
+    render(<NotePyramid notes={{ top: [{ slug: "bergamot", name: "Bergamot", family: "citrus" }], heart: [], base: [], unordered: [] }} />);
     expect(screen.getByRole("link", { name: "Bergamot" })).toHaveAttribute("href", "/notes/bergamot");
     expect(screen.getAllByText("Not listed")).toHaveLength(2);
+  });
+  it("lists notes the source doesn't place in the pyramid, and says so", () => {
+    const n = (slug: string, name: string) => ({ slug, name, family: "woody" });
+    render(<NotePyramid notes={{ top: [], heart: [], base: [], unordered: [n("oud", "Oud"), n("amber", "Amber")] }} />);
+    expect(screen.getByRole("list", { name: "Notes" }).querySelectorAll("li")).toHaveLength(2);
+    expect(screen.getByText(/without placing them in top, heart and base/)).toBeInTheDocument();
+    expect(screen.queryByText("Top notes")).not.toBeInTheDocument();
   });
 });
 

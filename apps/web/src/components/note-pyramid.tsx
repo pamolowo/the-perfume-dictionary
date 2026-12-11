@@ -9,6 +9,27 @@ const TIERS = [
 
 /** The scent pyramid as three bands, narrowest (top) to widest (base), so the shape reads as a pyramid. */
 export function NotePyramid({ notes }: { notes: Schemas["Pyramid"] }) {
+  const tiered = TIERS.some((t) => (notes[t.key] ?? []).length > 0);
+  const unordered = notes.unordered ?? [];
+  if (!tiered && unordered.length) {
+    return (
+      <section aria-labelledby="pyramid-h" className="space-y-4">
+        <h2 id="pyramid-h" className="font-display text-3xl font-semibold">Notes</h2>
+        <div className="rounded-sm bg-sunk px-5 py-4">
+          <ul aria-label="Notes" className="flex flex-wrap gap-x-4 gap-y-1">
+            {unordered.map((n) => (
+              <li key={n.slug}>
+                <Link href={`/notes/${n.slug}`} className="text-[15px] underline decoration-rule-strong underline-offset-4 hover:text-accent hover:decoration-accent">
+                  {n.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs text-subtle">The source lists these notes without placing them in top, heart and base.</p>
+        </div>
+      </section>
+    );
+  }
   return (
     <section aria-labelledby="pyramid-h" className="space-y-4">
       <h2 id="pyramid-h" className="font-display text-3xl font-semibold">Notes</h2>

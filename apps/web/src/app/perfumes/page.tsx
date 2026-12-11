@@ -123,7 +123,7 @@ async function Results({ searchParams }: { searchParams: Promise<SP> }) {
       <p className="text-sm text-muted" aria-live="polite">
         {res.data.length === 0
           ? "No perfumes match."
-          : `Showing ${res.data.length} perfume${res.data.length === 1 ? "" : "s"}${active ? ` matching ${active} filter${active === 1 ? "" : "s"}` : ""}${cursor ? " (continued)" : ""}.`}
+          : `Showing ${res.data.length}${res.page.total != null ? ` of ${res.page.total.toLocaleString("en-GB")}` : ""} perfume${(res.page.total ?? res.data.length) === 1 ? "" : "s"}${active ? ` matching ${active} filter${active === 1 ? "" : "s"}` : ""}${cursor ? " (continued)" : ""}.`}
       </p>
       {res.data.length === 0 ? (
         <EmptyState title="Nothing matches those filters">

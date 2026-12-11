@@ -1,8 +1,8 @@
 const CONCENTRATION: Record<string, string> = {
   extrait: "Extrait de parfum", parfum: "Parfum", edp: "Eau de parfum", edt: "Eau de toilette",
-  edc: "Eau de cologne", cologne: "Cologne", body_mist: "Body mist", oil: "Perfume oil", other: "Other",
+  edc: "Eau de cologne", cologne: "Cologne", body_mist: "Body mist", oil: "Perfume oil", elixir: "Elixir", other: "Other",
 };
-export const CONCENTRATIONS = ["extrait", "parfum", "edp", "edt", "edc", "cologne"] as const;
+export const CONCENTRATIONS = ["extrait", "parfum", "elixir", "edp", "edt", "edc", "cologne"] as const;
 export const concentrationLabel = (c: string) => CONCENTRATION[c] ?? c;
 
 export function longDate(iso: string) {

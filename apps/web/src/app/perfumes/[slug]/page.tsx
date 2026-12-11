@@ -50,6 +50,7 @@ async function Perfume({ params }: Pick<PageProps<"/perfumes/[slug]">, "params">
         </p>
         <h1 className="font-display text-[clamp(3rem,9vw,6rem)] font-semibold leading-[0.9] tracking-tight">{p.name}</h1>
         <dl className="flex flex-wrap gap-x-8 gap-y-2 text-sm">
+          {p.concentration && <Meta label="Concentration"><Link className="hover:text-accent" href={`/perfumes?concentration=${p.concentration}`}>{concentrationLabel(p.concentration)}</Link></Meta>}
           {p.family && <Meta label="Family"><Link className="hover:text-accent" href={`/perfumes?family=${p.family.slug}`}>{p.family.name}</Link></Meta>}
           {p.release_year && <Meta label="Released">{p.release_year}</Meta>}
           {p.perfumers.length > 0 && (
@@ -120,7 +121,7 @@ function Bottles({ variants }: { variants: Schemas["VariantOut"][] }) {
 
 const FACT_LABEL: Record<string, string> = {
   name: "Name", brand: "House", concentration: "Concentration", release_year: "Launch year", perfumers: "Perfumers",
-  "notes.top": "Top notes", "notes.heart": "Heart notes", "notes.base": "Base notes", family: "Family",
+  "notes.top": "Top notes", "notes.heart": "Heart notes", "notes.base": "Base notes", "notes.unordered": "Notes", family: "Family",
   description: "Description",
 };
 
