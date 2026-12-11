@@ -69,7 +69,9 @@ While `make up` is running, PostgreSQL listens on this computer only (not your n
 - **SQL prompt:** `make db-shell` (`\dt` lists tables, `\q` quits).
 - **Desktop app:** any PostgreSQL client on Windows or Linux (DBeaver, pgAdmin, the VS Code "PostgreSQL" extension) with the settings above.
 - Treat it as read-only. Change data through migrations, the seed and the catalogue import, so every environment can be rebuilt the same way.
-- `make reset` deletes the local database; `make up` and `make catalogue-publish b=1` rebuild it.
+- `make reset` deletes the local database; `make up`, then `make catalogue-publish b=1` and `b=2`, rebuild it.
+- The local site has no fictional sample perfumes (`SEED_SAMPLES=false`). `make remove-samples` clears them from an
+  older database; `make seed` loads them for testing.
 
 ## How code reaches users
 

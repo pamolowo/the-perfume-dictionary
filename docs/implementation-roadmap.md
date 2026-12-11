@@ -14,11 +14,14 @@ Hosting path (ADR 0007): **local** (compose, kind) → **free cloud** (Vercel Ho
 | 0 | Foundation ✅ v0.1.0 | Web → API → DB skeleton, build identity on the page | Monorepo, Dockerfiles, compose, CI, image build/sign, CodeQL, Dependabot, Kustomize + kind, Argo CD apps, ADRs |
 | 1 | Catalogue database & API ✅ v0.2.0 | Brands, perfumers, notes (+aliases), accords, families, perfumes, variants; filters, cursor pagination, accent-/typo-tolerant search; synthetic seed | Migration up/down/up + drift check in CI, integrity tests, seed as compose service and kind Job (never production), packaging check |
 | 2 | Website ✅ v0.3.0 | Home, perfume/brand/note/accord pages, search UI, SEO, accessibility | Lighthouse budgets in CI, e2e + axe for every page type, request-time sitemap/robots, security-finding triage |
-| **1.5** | **Real catalogue** (in progress) | 750 real perfumes (250 designer / 200 niche / 200 Middle Eastern / 100 affordable) in reviewed batches | Pinned open dataset with checksums, offline import pipeline, review queue, per-fact citations, import dry run in CI (ADR 0008) |
+| 1.5 | Real catalogue ✅ | First 100 real perfumes in a reviewed batch | Pinned open dataset with checksums, offline import pipeline, review queue, per-fact citations, import dry run in CI (ADR 0008) |
+| **1.6** | **Full catalogue** (in review) | Every perfume in the open dataset (1,479, 160 houses); latest releases on the home page; notes without a pyramid; Elixir; totals on lists | `draft` command for new snapshots, sample data off on the local site, `remove-samples` (ADR 0009) |
 | 3 | **Free cloud preview** | Public preview at `perfume.pambydesign.net` | Neon project + branches per PR; two Vercel projects; GitHub Actions deploy (migrate → deploy → smoke → promote); DNS at Squarespace; uptime check; Vercel/Neon env secrets via GitHub Environments; runbooks |
-| 4 | AI Mixer | Blend perfumes, predicted scent profile (virtual weights, clearly labelled predictions) | Model/config versioning, evaluation job with regression threshold, feature flag |
+| 4 | AI Mixer — the perfume mixing wheel | Blend perfumes on a wheel, predicted scent profile (virtual weights, clearly labelled predictions) | Model/config versioning, evaluation job with regression threshold, feature flag |
+| 4.5 | Know your scent profile | A short quiz plus perfumes you like → your notes, accords and families; recommendations explained from catalogue facts | Profile stored only with consent; evaluation of recommendations; no sensitive data |
 | 5 | Similar Perfumes (ADR 0006) | Similar scent profile from notes/accords with score, model version, confidence | Feature flag off publicly until legal sign-off; offline evaluation |
-| 6 | Accounts & community | Sign-in, collections, reviews, votes, moderation | Auth provider (free tier), rate limiting, GDPR export/delete |
+| 6 | Accounts & community | Sign-in, collections, **user reviews**, votes, moderation (reviews are only ever by real users; none invented) | Auth provider (free tier), rate limiting, GDPR export/delete |
+| 6.5 | Perfume blog | Articles about scents, notes and houses, linked to dictionary pages; authors credited | Markdown/MDX in the repo or a CMS (Phase 10), preview builds, editorial review before publishing |
 | 7 | Price comparison | Per-country prices with discounts, charts, provenance | Scheduled ingestion (GitHub Actions cron / Vercel cron), source-permission registry, freshness alerts. **Commercial → leaves Vercel Hobby** |
 | 8 | AWS move (when needed) | — | Terraform (VPC, EKS, RDS, Route 53 or Squarespace DNS, OIDC), Argo CD, Envoy Gateway, cert-manager, External Secrets, Prometheus/Grafana/Loki; staging auto-sync, production manual |
 | 9 | Data pipelines & workers | Imports, enrichment, de-duplication | Queue, workers, job dashboards, dead-letter handling |
@@ -30,3 +33,8 @@ Hosting path (ADR 0007): **local** (compose, kind) → **free cloud** (Vercel Ho
 ## Decisions still open
 - ~~GitHub repository~~ → `github.com/pamolowo/the-perfume-dictionary`, images at `ghcr.io/pamolowo/perfume-*`.
 - When to move from free tiers (trigger: monetisation in Phase 7, or limits reached).
+
+**Owner priorities for future additions (2026-12-11):** user reviews (Phase 6), a perfume blog about scents
+(Phase 6.5), the perfume mixing wheel AI (Phase 4), knowing your scent profile (Phase 4.5); perfume package photos
+from retailer affiliate feeds with the price comparison (Phase 7), once the site is public (Phase 3) and accepted by
+an affiliate network.

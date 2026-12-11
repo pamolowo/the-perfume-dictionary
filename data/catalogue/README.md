@@ -27,6 +27,15 @@ encyclopaedia; the tool refuses Scento, Fragrantica, Parfumo, Basenotes, Wikiped
 the listed facts match. Each confirmed fact gets a second citation to that page with who checked it and when; the
 site shows "Last verified" with the date. Facts the page doesn't show stay cited to the open dataset only.
 
+## Adding a new snapshot of the source
+
+```bash
+# after updating sources.lock.json to the new commit and checksums
+cd apps/api && .venv/bin/python -m app.catalogue_import draft --batch 3 --approve-by <owner>
+make catalogue-dry-run b=3 && make catalogue-publish b=3
+```
+`draft` adds every eligible record the manifest doesn't list yet (ADR 0009).
+
 Selection rule for drafted batches: per segment, best known first (`popularity_rank`), full pyramid, mapped
 concentration, at most 3 per house (6 for Middle Eastern houses), never repeating an earlier batch
 (`app/catalogue_import/manifest.py`).

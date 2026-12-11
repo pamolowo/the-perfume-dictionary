@@ -1,5 +1,17 @@
 # Progress
 
+## Phase 1.6 — full catalogue (in review)
+
+**Verified here:** fresh database, migrations to 0003, seed without samples, batches 1 and 2 published twice:
+1,479 perfumes, 160 houses, 414 notes, 0 sent to review, 0 uncited facts, 0 duplicates, identical on re-run (about
+40 s). Aventus → Woody, Oud Wood and Santal 33 present with unordered notes, Sauvage Elixir → Elixir; home page shows
+the newest dated releases (Angel Stellar 2025 first); "Showing 18 of 1,479 perfumes". 107 API tests, 23 web unit tests,
+26 end-to-end tests (sample data, as CI), lint and typecheck clean; npm audit 0 vulnerabilities.
+
+**Not done:** a weekly scheduled check for new Scento data that opens an issue was blocked by an automated safety
+check in the build environment; left for the owner to decide.
+
+
 ## Phase 1.5 — real catalogue (batch 1 approved; ready to publish)
 
 **Verified here:** migration 0002 up/down/up with data and `alembic check` clean; 79 API tests (22 new for the
