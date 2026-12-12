@@ -5,6 +5,10 @@ versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- Notes page showed only the first 100 notes (alphabetically, so every family stopped around "C"); it now follows
+  the API's pages and lists all of them.
+
 ### Added — catalogue sync (keeping the dictionary current)
 - `data/catalogue/sources.toml`: every update source with terms, licence and an on/off switch; rules enforced
   before a source runs (`make catalogue-sources`).

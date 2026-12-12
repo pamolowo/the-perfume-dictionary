@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { ListSkeleton } from "@/components/states";
 import { Input, PageHeading, buttonClass } from "@/components/ui";
 import { api, load } from "@/lib/api";
+import { loadAll } from "@/lib/paging";
 import { humanise, one } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -28,10 +29,12 @@ export default function NotesPage({ searchParams }: PageProps<"/notes">) {
 
 async function Notes({ searchParams }: Pick<PageProps<"/notes">, "searchParams">) {
   const q = one((await searchParams).q)?.trim().slice(0, 100) ?? "";
-  // The dictionary is small (≈100 notes); fetch it in one page and group locally.
-  const res = await load(api.GET("/api/v1/notes", { params: { query: { limit: 100, ...(q ? { q } : {}) } } }));
-  const byFamily = new Map<string, typeof res.data>();
-  for (const n of res.data) byFamily.set(n.family, [...(byFamily.get(n.family) ?? []), n]);
+  // Show every note, grouped by family: follow the API's pages (100 at a time) to the end.
+  const notes = await loadAll((cursor) =>
+    load(api.GET("/api/v1/notes", { params: { query: { limit: 100, ...(q ? { q } : {}), ...(cursor ? { cursor } : {}) } } })),
+  );
+  const byFamily = new Map<string, typeof notes>();
+  for (const n of notes) byFamily.set(n.family, [...(byFamily.get(n.family) ?? []), n]);
   const families = [...byFamily.keys()].sort();
 
   return (
@@ -41,7 +44,7 @@ async function Notes({ searchParams }: Pick<PageProps<"/notes">, "searchParams">
         <Input id="notes-q" name="q" type="search" defaultValue={q} placeholder="Find a note, e.g. orris" />
         <button type="submit" className={buttonClass("outline")}>Find</button>
       </form>
-      {q && <p className="text-sm text-muted" aria-live="polite">{res.data.length} note{res.data.length === 1 ? "" : "s"} matching “{q}”. <Link href="/notes" className="underline">Show all</Link></p>}
+      {q && <p className="text-sm text-muted" aria-live="polite">{notes.length} note{notes.length === 1 ? "" : "s"} matching “{q}”. <Link href="/notes" className="underline">Show all</Link></p>}
       {families.map((family) => (
         <section key={family} aria-labelledby={`fam-${family}`} className="space-y-3">
           <h2 id={`fam-${family}`} className="font-display text-2xl font-semibold">{humanise(family)}</h2>
