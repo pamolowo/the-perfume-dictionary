@@ -58,8 +58,8 @@
   --accord-smoky: #706a78;
   --accord-leather: #8b5e4b;
   --accord-aromatic: #84a98c;
-  --accord-white-floral: #f4e7c5;
-  --accord-earthy: #9c8a5e;      /* not in the PRD table: our 16th accord */
+  --accord-white-floral: #e8d8a8;
+  --accord-earthy: #a88f68;      /* refinement PRD §8 */
   /* perfume families that aren't accords */
   --accord-fresh: var(--mint);
   --accord-chypre: #9baf7c;
@@ -118,3 +118,17 @@ h1, h2, h3 { text-wrap: balance; }
 /* Cards lift slightly on hover (no movement when reduced motion is requested, via the rule above). */
 .card-lift { transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease; }
 .card-lift:hover, .card-lift:focus-within { transform: translateY(-2px); box-shadow: 0 6px 18px -10px rgb(43 27 29 / 0.35); }
+
+/* Open reference lists (Notes): text links that take their family's colour on hover. The text colour is the family
+   colour mixed 45% with espresso, which keeps every family at ≥4.5:1 on vanilla; the underline uses the full colour. */
+.tone-link { color: var(--foreground); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--foreground) 22%, transparent);
+  text-underline-offset: 4px; transition: color 180ms ease, text-decoration-color 180ms ease; }
+.tone-link:hover, .tone-link:focus-visible { color: color-mix(in srgb, var(--tone, var(--accord-other)) 45%, var(--espresso));
+  text-decoration-color: var(--tone, var(--accord-other)); text-decoration-thickness: 2px; }
+.family-rule { border-color: #ead8d4; }
+
+/* Assistant action cards (refinement PRD §26–27, §36–37): soft colour, stronger border + tiny lift on hover. */
+.assistant-card { background: var(--card); border-color: color-mix(in srgb, var(--card), var(--espresso) 12%);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease, background-color 200ms ease; }
+.assistant-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px -12px rgb(43 27 29 / 0.4);
+  border-color: color-mix(in srgb, var(--card), var(--espresso) 30%); background: color-mix(in srgb, var(--card), var(--raspberry) 7%); }

@@ -5,6 +5,13 @@ versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed — Notes & Assistant refinement (refinement PRD, ADR 0011)
+- Notes: open one-family-per-row layout with colour dots, light separators and family-coloured hover; search
+  highlights matches in place with jump links.
+- Houses and Perfumers: open A–Z lists instead of cards.
+- Home Assistant card 20 % shorter with the new gradient; Assistant page cards with soft colours, line icons and hover.
+- Full navigation from 1024 px (tablets use the menu).
+
 ### Changed — bright editorial redesign (UI/UX PRD v1.0, ADR 0011)
 - Warm vanilla light theme replaces the automatic dark theme; espresso banner and footer; raspberry accent
   (accessible `#C2255C` for links and buttons, `#E83E72` for display type).
