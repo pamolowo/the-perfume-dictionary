@@ -4,51 +4,67 @@
 @import "@fontsource/cormorant-garamond/500-italic.css";
 @import "@fontsource-variable/inter";
 
-/* Brand tokens (PRD v2 design system). Light is the default; dark mirrors it on espresso. */
+/* Design tokens — UI/UX redesign PRD v1.0 ("bright editorial fragrance discovery").
+   One light theme: warm vanilla surfaces, espresso text, raspberry accent; espresso kept for the footer and
+   selected high-contrast sections. Contrast checked against WCAG AA (ratios in comments are on vanilla). */
 :root {
-  --ivory: #faf7f2;
-  --champagne: #d9c4a5;
-  --rose: #b57e86;
-  --espresso: #302521;
-  --gold: #a47b42;
+  /* palette (PRD §6) */
+  --vanilla: #fff8f1;
+  --espresso: #2b1b1d;
+  --raspberry: #e83e72;          /* display type ≥24px and decoration only (3.7:1) */
+  --raspberry-ink: #c2255c;      /* links, buttons, active states: 5.4:1 on vanilla, 5.7:1 under white text */
+  --raspberry-deep: #a51e4e;     /* hover on raspberry buttons */
+  --coral: #ff6b6b;
+  --peach: #ffb38a;
+  --butter: #ffd966;
+  --lilac: #cdb4db;
+  --mint: #8edbc5;
 
-  --background: var(--ivory);
-  --surface: #fffdf9;
-  --surface-sunk: #f3ede4;
+  /* roles */
+  --background: var(--vanilla);
+  --background-secondary: #fff3e8;
+  --background-pink: #fff0f2;
+  --surface: #ffffff;
+  --surface-sunk: #fbefe6;
   --foreground: var(--espresso);
-  --muted: #6b5b54;
-  --subtle: #71625a;           /* ≥4.5:1 on every light surface */
-  --rule: #e8dfd2;
-  --rule-strong: var(--champagne);
-  --accent: #8d5560;            /* brand rose darkened for ≥4.5:1 text contrast on every light surface */
-  --accent-wash: #f4e6e8;
-  --highlight: #7d5c2e;         /* gold as text */
-  --highlight-wash: #f3ead9;
-  --focus: var(--gold);
+  --muted: #5c4a4c;              /* 8.6:1 */
+  --subtle: #6e5b5d;             /* 6.6:1 — still AA on every light surface */
+  --rule: #f0e1d9;               /* rose-beige border */
+  --rule-strong: #e2c9be;
+  --accent: var(--raspberry-ink);
+  --accent-wash: #ffe4ec;
+  --highlight: #8a5a12;
+  --highlight-wash: #fff1d6;
+  --focus: var(--raspberry-ink);
+  --on-dark: #fbefe4;            /* cream text on espresso: 14:1 */
+  --on-dark-muted: #d8c5bb;      /* 9.4:1 on espresso */
   --chart-1: #2a78d6;
   --chart-2: #eb6834;
   --chart-3: #1baf7a;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1f1a17;
-    --surface: #28211d;
-    --surface-sunk: #241e1a;
-    --foreground: #f3ede4;
-    --muted: #c9bcb0;
-    --subtle: #ab9d94;
-    --rule: #3d332d;
-    --rule-strong: #5a4a3c;
-    --accent: #d4a1a9;
-    --accent-wash: #3e2c2f;
-    --highlight: #e0bd85;
-    --highlight-wash: #3a2f20;
-    --chart-1: #3987e5;
-    --chart-2: #d95926;
-    --chart-3: #199e70;
-    color-scheme: dark;
-  }
+  /* scent colours (PRD §9): one colour per accord / family, used the same way everywhere. Text never sits on the
+     full colour; chips and cards use a light tint of it plus a dot of the full colour, and always the name. */
+  --accord-floral: #ff8fab;
+  --accord-fruity: #ff5d73;
+  --accord-gourmand: #d99058;
+  --accord-citrus: #ffd166;
+  --accord-green: #70c1a0;
+  --accord-aquatic: #68c5db;
+  --accord-woody: #a8785a;
+  --accord-amber: #f2a65a;
+  --accord-musky: #d8c8d8;
+  --accord-powdery: #c8a2c8;
+  --accord-spicy: #d95d39;
+  --accord-smoky: #706a78;
+  --accord-leather: #8b5e4b;
+  --accord-aromatic: #84a98c;
+  --accord-white-floral: #f4e7c5;
+  --accord-earthy: #9c8a5e;      /* not in the PRD table: our 16th accord */
+  /* perfume families that aren't accords */
+  --accord-fresh: var(--mint);
+  --accord-chypre: #9baf7c;
+  --accord-fougere: #84a98c;
+  --accord-other: #d9c7bd;
 }
 
 @theme inline {
@@ -64,10 +80,17 @@
   --color-accent-wash: var(--accent-wash);
   --color-highlight: var(--highlight);
   --color-highlight-wash: var(--highlight-wash);
-  --color-champagne: var(--champagne);
-  --color-rose: var(--rose);
-  --color-gold: var(--gold);
   --color-espresso: var(--espresso);
+  --color-raspberry: var(--raspberry);
+  --color-raspberry-deep: var(--raspberry-deep);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-vanilla-2: var(--background-secondary);
+  --color-pink-wash: var(--background-pink);
+  --color-peach: var(--peach);
+  --color-lilac: var(--lilac);
+  --color-butter: var(--butter);
+  --color-mint: var(--mint);
   --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --font-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -85,3 +108,13 @@ h1, h2, h3 { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Scent tones: set --tone on an element (see lib/scent.ts); these read it. */
+.tone-chip { background: color-mix(in srgb, var(--tone, var(--accord-other)) 22%, white); border-color: color-mix(in srgb, var(--tone, var(--accord-other)) 55%, white); }
+.tone-chip:hover { background: color-mix(in srgb, var(--tone, var(--accord-other)) 38%, white); border-color: var(--tone, var(--accord-other)); }
+.tone-card { background: color-mix(in srgb, var(--tone, var(--accord-other)) 14%, white); border-color: color-mix(in srgb, var(--tone, var(--accord-other)) 45%, white); }
+.tone-dot { background: var(--tone, var(--accord-other)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tone, var(--accord-other)) 70%, black); }
+
+/* Cards lift slightly on hover (no movement when reduced motion is requested, via the rule above). */
+.card-lift { transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease; }
+.card-lift:hover, .card-lift:focus-within { transform: translateY(-2px); box-shadow: 0 6px 18px -10px rgb(43 27 29 / 0.35); }

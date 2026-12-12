@@ -14,7 +14,7 @@ export function Pagination({ path, params, cursor, next }: { path: string; param
   return (
     <nav aria-label="Pagination" className="flex gap-3">
       {cursor && <Link className={buttonClass("outline")} href={qs({})}>Back to first page</Link>}
-      {next && <Link className={buttonClass("outline")} href={qs({ cursor: next })} rel="next">Next page</Link>}
+      {next && <Link className={buttonClass("primary")} href={qs({ cursor: next })} rel="next">Next page</Link>}
     </nav>
   );
 }

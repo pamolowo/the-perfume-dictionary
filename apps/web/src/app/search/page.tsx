@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ToneDot } from "@/components/accord-chip";
 import { Suspense } from "react";
 import { PerfumeList } from "@/components/perfume-entry";
 import { EmptyState, ListSkeleton } from "@/components/states";
@@ -28,10 +29,11 @@ export default function SearchPage({ searchParams }: PageProps<"/search">) {
 async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParams">) {
   const q = one((await searchParams).q)?.trim().slice(0, 100) ?? "";
   const form = (
-    <form action="/search" role="search" className="flex max-w-xl gap-3">
+    <form action="/search" role="search" className="flex max-w-2xl gap-3 rounded-full border border-rule-strong bg-surface p-1.5 focus-within:border-accent">
       <label htmlFor="search-q" className="sr-only">Search perfumes, notes, houses and perfumers</label>
-      <Input id="search-q" name="q" type="search" defaultValue={q} required className="h-12 rounded-full px-5 text-base" />
-      <button type="submit" className={buttonClass("solid", "h-12 px-6")}>Search</button>
+      <Input id="search-q" name="q" type="search" defaultValue={q} required placeholder="Try “Delina”, “Lattafa”, “vanilla” or a perfumer"
+        className="h-12 rounded-full border-0 bg-transparent px-5 text-base focus:outline-none" />
+      <button type="submit" className={buttonClass("primary", "h-12 px-7 text-base")}>Search</button>
     </form>
   );
   if (!q) return <>{form}<p className="text-muted">Type a perfume, note, house or perfumer.</p></>;
@@ -45,8 +47,12 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
         {total === 0 ? `Nothing found for “${q}”.` : `Results for “${q}”.`}
       </p>
       {total === 0 && (
-        <EmptyState title="Nothing in the dictionary matches">
-          Check the spelling, try a note&apos;s other name, or <Link href="/perfumes" className="underline">browse all perfumes</Link>.
+        <EmptyState title="We couldn’t find that fragrance.">
+          <p>Try another spelling, search by house, or explore similar notes.</p>
+          <p className="mt-5 flex justify-center gap-3">
+            <Link href="/perfumes" className={buttonClass("primary")}>Browse perfumes</Link>
+            <Link href="/notes" className={buttonClass("outline")}>Explore notes</Link>
+          </p>
         </EmptyState>
       )}
       {r.perfumes.length > 0 && (
@@ -57,7 +63,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
       )}
       <div className="grid gap-10 md:grid-cols-3">
         {r.notes.length > 0 && (
-          <LinkGroup id="r-notes" title="Notes" items={r.notes.map((n) => ({ href: `/notes/${n.slug}`, label: n.name, hint: humanise(n.family) }))} />
+          <LinkGroup id="r-notes" title="Notes" items={r.notes.map((n) => ({ href: `/notes/${n.slug}`, label: n.name, hint: humanise(n.family), tone: n.family }))} />
         )}
         {r.brands.length > 0 && <LinkGroup id="r-brands" title="Houses" items={r.brands.map((b) => ({ href: `/brands/${b.slug}`, label: b.name }))} />}
         {r.perfumers.length > 0 && <LinkGroup id="r-perfumers" title="Perfumers" items={r.perfumers.map((p) => ({ href: `/perfumers/${p.slug}`, label: p.name }))} />}
@@ -66,13 +72,14 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
   );
 }
 
-function LinkGroup({ id, title, items }: { id: string; title: string; items: { href: string; label: string; hint?: string }[] }) {
+function LinkGroup({ id, title, items }: { id: string; title: string; items: { href: string; label: string; hint?: string; tone?: string }[] }) {
   return (
-    <section aria-labelledby={id} className="space-y-3">
+    <section aria-labelledby={id} className="space-y-3 rounded-2xl border border-rule bg-surface p-5">
       <h2 id={id} className="font-display text-2xl font-semibold">{title}</h2>
       <ul className="space-y-1.5">
         {items.map((i) => (
-          <li key={i.href}>
+          <li key={i.href} className="flex items-center gap-2">
+            {i.tone && <ToneDot tone={i.tone} />}
             <Link href={i.href} className="underline decoration-rule-strong underline-offset-4 hover:text-accent">{i.label}</Link>
             {i.hint && <span className="text-sm text-subtle"> · {i.hint}</span>}
           </li>

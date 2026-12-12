@@ -15,7 +15,7 @@ export function NotePyramid({ notes }: { notes: Schemas["Pyramid"] }) {
     return (
       <section aria-labelledby="pyramid-h" className="space-y-4">
         <h2 id="pyramid-h" className="font-display text-3xl font-semibold">Notes</h2>
-        <div className="rounded-sm bg-sunk px-5 py-4">
+        <div className="rounded-2xl border border-rule bg-surface px-5 py-4">
           <ul aria-label="Notes" className="flex flex-wrap gap-x-4 gap-y-1">
             {unordered.map((n) => (
               <li key={n.slug}>
@@ -38,7 +38,7 @@ export function NotePyramid({ notes }: { notes: Schemas["Pyramid"] }) {
           const list = notes[t.key] ?? [];
           const width = ["sm:w-[64%]", "sm:w-[82%]", "sm:w-full"][i];
           return (
-            <li key={t.key} className={`w-full ${width} rounded-sm bg-sunk px-5 py-4`}>
+            <li key={t.key} className={`w-full ${width} rounded-2xl border border-rule bg-surface px-5 py-4`}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="font-display text-xl font-semibold">{t.label}</h3>
                 <p className="text-xs text-subtle">{t.hint}</p>

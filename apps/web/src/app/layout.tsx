@@ -13,10 +13,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf7f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#1f1a17" },
-  ],
+  themeColor: "#fff8f1",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -26,8 +24,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-4 focus:py-2 focus:text-background">
           Skip to content
         </a>
-        <div role="note" className="bg-accent-wash px-4 py-2 text-center text-[13px]">
-          Preview site, catalogue in progress. Records marked “sample” are fictional test data.
+        <div role="note" className="bg-espresso px-4 py-2 text-center text-[13px] text-on-dark">
+          Preview: the dictionary is still growing, and some details are still being checked.
         </div>
         <SiteHeader />
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]">

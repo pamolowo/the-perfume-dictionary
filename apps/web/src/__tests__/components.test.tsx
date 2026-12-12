@@ -18,7 +18,7 @@ describe("PerfumeList", () => {
     render(<PerfumeList perfumes={[perfume]} label="Perfumes" />);
     const list = screen.getByRole("list", { name: "Perfumes" });
     expect(within(list).getByRole("link", { name: "Caffè Notturno" })).toHaveAttribute("href", "/perfumes/casa-ficta-caffe-notturno");
-    expect(list).toHaveTextContent("Casa Ficta, 2024");
+    expect(list).toHaveTextContent("Casa Ficta · 2024");
     expect(list).toHaveTextContent("Gourmand");
   });
 });

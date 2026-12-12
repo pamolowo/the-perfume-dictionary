@@ -1,5 +1,14 @@
 # Progress
 
+## Redesign (in review)
+
+**Verified here:** lint and typecheck clean; 25 web unit tests; production build; 28 end-to-end runs (desktop + mobile,
+axe accessibility scans on every redesigned and new page) against the sample data as in CI; Lighthouse budgets pass;
+every page checked in a browser against the real 1,479-perfume catalogue with no console errors.
+
+**Owner to review:** Privacy and Terms drafts (contact email, governing law).
+
+
 ## Catalogue sync (in review)
 
 **Verified here:** migration 0004 up/down/up, `alembic check` clean; 145 API tests (38 new: source rules, polite

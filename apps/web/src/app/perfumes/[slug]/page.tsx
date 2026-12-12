@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AccordChip } from "@/components/accord-chip";
 import { Suspense } from "react";
 import type { Schemas } from "@tpd/api-client";
 import { AccordBars } from "@/components/accord-bars";
@@ -51,7 +52,7 @@ async function Perfume({ params }: Pick<PageProps<"/perfumes/[slug]">, "params">
         <h1 className="font-display text-[clamp(3rem,9vw,6rem)] font-semibold leading-[0.9] tracking-tight">{p.name}</h1>
         <dl className="flex flex-wrap gap-x-8 gap-y-2 text-sm">
           {p.concentration && <Meta label="Concentration"><Link className="hover:text-accent" href={`/perfumes?concentration=${p.concentration}`}>{concentrationLabel(p.concentration)}</Link></Meta>}
-          {p.family && <Meta label="Family"><Link className="hover:text-accent" href={`/perfumes?family=${p.family.slug}`}>{p.family.name}</Link></Meta>}
+          {p.family && <Meta label="Family"><AccordChip name={p.family.name} tone={p.family.slug} href={`/perfumes?family=${p.family.slug}`} size="sm" /></Meta>}
           {p.release_year && <Meta label="Released">{p.release_year}</Meta>}
           {p.perfumers.length > 0 && (
             <Meta label={p.perfumers.length > 1 ? "Perfumers" : "Perfumer"}>
@@ -130,7 +131,7 @@ function Provenance({ p }: { p: Schemas["PerfumeDetail"] }) {
   const ds = p.data_source;
   const sources = p.sources ?? [];
   return (
-    <aside aria-label="About this record" className="space-y-3 rounded-md bg-sunk px-5 py-4 text-sm text-muted">
+    <aside aria-label="About this record" className="space-y-3 rounded-2xl border border-rule bg-vanilla-2 px-5 py-4 text-sm text-muted">
       <p>
         Source: {ds?.name ?? "not recorded"}
         {ds?.licence_url && <>, licensed <a href={ds.licence_url} className="underline underline-offset-4" rel="license">{ds.licence.split(".")[0]}</a></>}.{" "}
