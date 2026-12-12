@@ -26,7 +26,8 @@ async function all<T>(fetchPage: (cursor?: string) => Promise<{ data?: { data: T
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
-  const entries: MetadataRoute.Sitemap = [page("/", 1), page("/perfumes", 0.8), page("/notes", 0.7), page("/accords", 0.7), page("/brands", 0.6), page("/perfumers", 0.5)];
+  const entries: MetadataRoute.Sitemap = [page("/", 1), page("/perfumes", 0.8), page("/notes", 0.7), page("/accords", 0.7), page("/brands", 0.6), page("/perfumers", 0.5),
+    page("/assistant", 0.4), page("/about/data-sources", 0.3), page("/about/methodology", 0.3)];
   try {
     const [perfumes, brands, notes, accords, perfumers] = await Promise.all([
       all((cursor) => api.GET("/api/v1/perfumes", { params: { query: { limit: 100, ...(cursor ? { cursor } : {}) } } })),

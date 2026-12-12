@@ -22,7 +22,7 @@ export default function PerfumesPage({ searchParams }: PageProps<"/perfumes">) {
     <div className="space-y-10">
       <PageHeading title="Perfumes" />
       <div className="grid gap-10 lg:grid-cols-[16rem_1fr]">
-        <Suspense fallback={<div className="h-96 rounded-md bg-sunk" aria-hidden />}>
+        <Suspense fallback={<div className="h-96 rounded-2xl bg-sunk" aria-hidden />}>
           <Filters searchParams={searchParams} />
         </Suspense>
         <div className="min-w-0 space-y-8">
@@ -43,7 +43,8 @@ async function Filters({ searchParams }: { searchParams: Promise<SP> }) {
     loadOptional(api.GET("/api/v1/accords")),
   ]);
   return (
-    <form action="/perfumes" aria-label="Filter perfumes" className="space-y-5 lg:sticky lg:top-6 lg:self-start">
+    <form action="/perfumes" aria-label="Filter perfumes" className="space-y-5 rounded-2xl border border-rule bg-surface p-5 lg:sticky lg:top-24 lg:self-start">
+      <p className="font-display text-2xl font-semibold">Filters</p>
       <Field id="f-q" label="Name">
         <Input id="f-q" name="q" type="search" defaultValue={f.q} />
       </Field>
@@ -91,8 +92,8 @@ async function Filters({ searchParams }: { searchParams: Promise<SP> }) {
       </Field>
       {f.perfumer && <input type="hidden" name="perfumer" value={f.perfumer} />}
       <div className="flex gap-3">
-        <button type="submit" className={buttonClass()}>Apply filters</button>
-        <Link href="/perfumes" className={buttonClass("ghost")}>Clear</Link>
+        <button type="submit" className={buttonClass("primary")}>Apply filters</button>
+        <Link href="/perfumes" className={buttonClass("outline")}>Clear</Link>
       </div>
     </form>
   );

@@ -54,15 +54,15 @@ test("filters that match nothing, and stale page links, explain themselves", asy
 
 test("houses, notes, accords and perfumers index and detail pages", async ({ page }) => {
   await page.goto("/brands");
-  await expect(page.getByRole("list", { name: "Houses" }).getByRole("listitem")).toHaveCount(8);
+  await expect(page.getByRole("region", { name: "Houses" }).getByRole("listitem")).toHaveCount(8);
   await page.getByRole("link", { name: "Casa Ficta" }).click();
   await expect(page.getByRole("list", { name: "Casa Ficta perfumes" }).getByRole("listitem")).toHaveCount(3);
   await expectAccessible(page);
 
   await page.goto("/notes");
   await expect(page.getByRole("heading", { name: "Citrus", level: 2 })).toBeVisible();
-  await page.getByLabel("Find a note").fill("orris");
-  await page.getByRole("button", { name: "Find" }).click();
+  await page.getByLabel("Search notes").fill("orris");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
   await expect(page.getByText(/1 note matching/)).toBeVisible();
   await expectAccessible(page);
 
@@ -130,4 +130,25 @@ test("link-preview bots get title, description and preview tags in <head>", asyn
   expect(head).toMatch(/<meta name="description" content="Caffè Notturno by Casa Ficta \(2024\)/);
   expect(head).toMatch(/<meta property="og:title" content="Caffè Notturno by Casa Ficta"/);
   expect(head).toMatch(/<link rel="canonical" href="[^"]+\/perfumes\/casa-ficta-caffe-notturno"/);
+});
+
+test("redesign: A–Z browsing, the Assistant page and the about pages", async ({ page }) => {
+  await page.goto("/brands");
+  const az = page.getByRole("navigation", { name: "Browse A to Z" });
+  await az.getByRole("link", { name: "C", exact: true }).click();
+  await expect(page).toHaveURL(/#letter-C$/);
+  await page.goto("/brands?q=ficta");
+  await expect(page.getByRole("region", { name: "Houses" }).getByRole("listitem")).toHaveCount(1);
+
+  await page.goto("/");
+  await page.getByRole("link", { name: "Find My Perfume" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Personal Fragrance Assistant");
+  await expect(page.getByText("Coming soon", { exact: true }).first()).toBeVisible();
+  await expectAccessible(page);
+
+  for (const [path, title] of [["/about/data-sources", "Data sources"], ["/about/methodology", "Methodology"], ["/privacy", "Privacy"], ["/terms", "Terms"]]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    await expectAccessible(page);
+  }
 });

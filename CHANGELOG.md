@@ -5,6 +5,18 @@ versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed — bright editorial redesign (UI/UX PRD v1.0, ADR 0011)
+- Warm vanilla light theme replaces the automatic dark theme; espresso banner and footer; raspberry accent
+  (accessible `#C2255C` for links and buttons, `#E83E72` for display type).
+- Scent colour system: one colour per accord and family, as tinted chips/cards with a colour dot; accord bars on
+  perfume pages use each accord's colour.
+- Home: larger search, Personal Fragrance Assistant card, Latest releases as cards, colourful accord chips.
+- Perfumes: filters in a white panel, results as cards. Notes: one coloured card per family, prominent search.
+  Accords: coloured cards. Houses and Perfumers: search and A–Z browsing. Search: friendlier empty state.
+- Light, sticky header with the current section marked and an Assistant link; new footer (Explore, About).
+- New pages: Assistant (coming soon), Data sources, Methodology, Privacy (draft), Terms (draft).
+- Developer build info only outside production. 28 end-to-end tests with accessibility scans; Lighthouse budgets pass.
+
 ### Fixed
 - Notes page showed only the first 100 notes (alphabetically, so every family stopped around "C"); it now follows
   the API's pages and lists all of them.
