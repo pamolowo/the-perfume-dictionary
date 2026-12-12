@@ -43,12 +43,12 @@ function SearchIcon() {
 /** Light header, sticky on desktop (PRD §24). Works without JavaScript: the mobile menu is a native <details>. */
 export function SiteHeader() {
   return (
-    <header className="z-30 border-b border-rule bg-background/95 backdrop-blur md:sticky md:top-0">
+    <header className="z-30 border-b border-rule bg-background/95 backdrop-blur lg:sticky lg:top-0">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-[max(1rem,env(safe-area-inset-left))]">
         <Link href="/" className="-my-2 py-2 font-display text-[1.5rem] font-semibold leading-none tracking-tight text-foreground">
           The Perfume Dictionary
         </Link>
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-6 text-sm md:flex">
+        <nav aria-label="Main" className="ml-auto hidden items-center gap-6 text-sm lg:flex">
           <Nav variant="desktop" />
           <form action="/search" role="search" className="relative">
             <label htmlFor="header-q" className="sr-only">Search perfumes, notes and houses</label>
@@ -57,7 +57,7 @@ export function SiteHeader() {
               className="h-9 w-40 rounded-full border border-rule-strong bg-surface pl-9 pr-3 text-sm placeholder:text-subtle focus:border-accent lg:w-52" />
           </form>
         </nav>
-        <details className="group relative ml-auto md:hidden">
+        <details className="group relative ml-auto lg:hidden">
           <summary className="cursor-pointer list-none rounded-full border border-rule-strong bg-surface px-4 py-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
             <span className="group-open:hidden">Menu</span>
             <span className="hidden group-open:inline">Close</span>

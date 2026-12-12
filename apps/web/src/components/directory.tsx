@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { EmptyState } from "@/components/states";
-import { buttonClass, cardClass, Input } from "@/components/ui";
-import { cn } from "@/lib/cn";
+import { buttonClass, Input } from "@/components/ui";
 
 export type DirectoryItem = { href: string; name: string; meta?: string };
 
@@ -48,13 +47,14 @@ export function Directory({ label, items, q, path, searchLabel, placeholder }: {
       ) : (
         <section aria-label={label} className="space-y-10">
           {LETTERS.filter((L) => groups.has(L)).map((L) => (
-            <div key={L} id={`letter-${L}`} className="scroll-mt-24 space-y-4">
+            <div key={L} id={`letter-${L}`} className="scroll-mt-24 space-y-2">
               <h2 className="font-display text-3xl font-semibold text-raspberry">{L}</h2>
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {/* Directories are reference lists: open entries with thin rules, not cards (refinement PRD §35). */}
+              <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
                 {groups.get(L)!.map((i) => (
-                  <li key={i.href} className={cn(cardClass(true), "group relative px-5 py-4")}>
+                  <li key={i.href} className="family-rule group relative border-t py-3">
                     <h3 className="font-display text-xl font-semibold leading-tight">
-                      <Link href={i.href} className="after:absolute after:inset-0 after:rounded-2xl group-hover:text-accent">{i.name}</Link>
+                      <Link href={i.href} className="after:absolute after:inset-0 group-hover:text-accent">{i.name}</Link>
                     </h3>
                     {i.meta && <p className="text-sm text-muted">{i.meta}</p>}
                   </li>

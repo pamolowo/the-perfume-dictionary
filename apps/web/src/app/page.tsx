@@ -61,27 +61,19 @@ export default function Home() {
   );
 }
 
-const ASSISTANT_ACTIONS = ["Find My Perfume", "Blind Buy Check", "Layer My Collection", "Build My Scent Profile"];
-
-/** PRD §12: the Assistant's entry point. The feature isn't built yet, so it leads to a "coming soon" page. */
+/** PRD §12, refinement §20–22: the Assistant's entry point. Not built yet, so it leads to a "coming soon" page. */
 function AssistantCard() {
   return (
     <section aria-labelledby="assistant-h"
-      className="group card-lift relative overflow-hidden rounded-3xl border border-rule bg-[linear-gradient(120deg,color-mix(in_srgb,var(--peach)_45%,white),color-mix(in_srgb,var(--raspberry)_28%,white)_50%,color-mix(in_srgb,var(--lilac)_70%,white))] p-8 sm:p-10">
-      <div className="max-w-xl space-y-4">
-        <p className="inline-flex rounded-full bg-surface/80 px-3 py-1 text-xs font-medium text-foreground">Coming soon</p>
-        <h2 id="assistant-h" className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
+      className="card-lift relative overflow-hidden rounded-3xl border border-rule bg-[linear-gradient(110deg,#ffb38a,#ffb3c7,#cdb4db)] px-7 py-6 sm:px-9 sm:py-7">
+      <div className="max-w-xl space-y-3">
+        <p className="inline-flex rounded-full bg-surface/85 px-3 py-1 text-xs font-medium text-foreground">Coming soon</p>
+        <h2 id="assistant-h" className="font-display text-[2rem] font-semibold leading-[1.1] sm:text-[2.4rem]">
           Meet your Personal Fragrance Assistant
         </h2>
-        <p className="text-lg text-foreground/85">Discover fragrances based on what you actually enjoy.</p>
-        <Link href="/assistant" className={buttonClass("primary", "h-12 px-7 text-base after:absolute after:inset-0")}>Find My Perfume</Link>
+        <p className="text-lg text-foreground">Discover fragrances based on what you actually enjoy.</p>
+        <Link href="/assistant" className={buttonClass("primary", "mt-1 h-11 px-7 text-base after:absolute after:inset-0")}>Find My Perfume</Link>
       </div>
-      <ul aria-label="What the Assistant will do"
-        className="mt-6 flex flex-wrap gap-2 transition-opacity duration-200 md:absolute md:bottom-10 md:right-10 md:mt-0 md:max-w-xs md:flex-col md:items-end md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
-        {ASSISTANT_ACTIONS.map((a) => (
-          <li key={a} className="rounded-full bg-surface/90 px-4 py-1.5 text-sm font-medium text-foreground">{a}</li>
-        ))}
-      </ul>
     </section>
   );
 }
