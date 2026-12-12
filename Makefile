@@ -46,6 +46,9 @@ catalogue-leads: ## New launches, snapshots and disagreements waiting for a pers
 	cd apps/api && .venv/bin/python -m app.catalogue_sync leads
 catalogue-review: ## List open review items from imports
 	cd apps/api && .venv/bin/python -m app.catalogue_import review
+smoke: ## Smoke-test a running site and API: make smoke [api=http://localhost:8000] [web=http://localhost:3000]
+	scripts/smoke.sh api $(or $(api),http://localhost:8000)
+	scripts/smoke.sh web $(or $(web),http://localhost:3000)
 migration: ## Autogenerate a migration: make migration m="add perfume launch date"
 	cd apps/api && .venv/bin/alembic revision --autogenerate -m "$(m)"
 dev-web: ## Run the website with hot reload

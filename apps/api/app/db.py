@@ -36,7 +36,8 @@ class Timestamps:
 def _make_engine():
     s = get_settings()
     if s.db_pooling == "none":  # serverless hosts (e.g. Vercel + Neon pooled endpoint): no client-side pool
-        return create_engine(s.database_url, poolclass=NullPool)
+        # The pooled endpoint is PgBouncer in transaction mode, so never use server-side prepared statements.
+        return create_engine(s.database_url, poolclass=NullPool, connect_args={"prepare_threshold": None})
     return create_engine(s.database_url, pool_pre_ping=True, pool_size=5, max_overflow=5)
 
 

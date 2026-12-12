@@ -1,5 +1,22 @@
 # Progress
 
+## Phase 3 — free cloud preview (in review)
+
+**Built:** deploy, preview, catalogue-load and uptime workflows; smoke test; Vercel config for both apps; runbooks
+(`cloud-setup`, `deploy-and-rollback`, `api-not-ready`, `failed-migration`); ADR 0012.
+
+**Verified here:** smoke test passes against the local API (real 1,479-perfume catalogue, migration 0004) and the
+production build of the website, and fails as it should on a wrong migration; all workflows pass actionlint with
+shellcheck; 145 API tests; serverless engine mode (NullPool, no prepared statements) connects; web lint, typecheck,
+25 unit tests and production build (standalone output still produced off Vercel).
+
+**Not verifiable here (no Vercel or Neon account in this workspace):** `vercel build` of either project, the
+workflows' first runs, DNS. The first real run is the owner's setup (`docs/runbooks/cloud-setup.md`); report any
+failing step and it gets fixed in a follow-up PR.
+
+**Owner to do:** accounts, secrets and DNS per `cloud-setup.md`; approve each production deploy.
+
+
 ## Redesign (in review)
 
 **Verified here:** lint and typecheck clean; 25 web unit tests; production build; 28 end-to-end runs (desktop + mobile,

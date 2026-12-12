@@ -2,7 +2,7 @@
 name = "perfume-dictionary-api"
 version = "0.1.0"
 description = "The Perfume Dictionary — FastAPI backend"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.13"  # bounded: Vercel picks its Python from this
 dependencies = [
   "fastapi>=0.115",
   "uvicorn[standard]>=0.30",
@@ -16,6 +16,10 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "httpx2", "ruff>=0.5"]
+
+[tool.vercel]
+# Vercel (free cloud preview, ADR 0007/0012) serves the whole API as one Python function from this ASGI app.
+entrypoint = "app.main:app"
 
 [build-system]
 requires = ["setuptools>=69"]

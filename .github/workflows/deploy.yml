@@ -1,0 +1,148 @@
+name: deploy
+# Free cloud preview (ADR 0007, ADR 0012). After CI passes on main, and after the owner approves the `production`
+# environment, one job: migrates Neon (expand-only), builds and stages the API and the website on Vercel without
+# moving the domains, smoke-tests the staged deployments, promotes them, and smoke-tests the public domains.
+# Rollback and failure handling: docs/runbooks/deploy-and-rollback.md.
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Commit SHA on main to deploy (default: latest main)"
+        required: false
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  VERCEL_CLI: vercel@69.1.0
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "22"
+  SITE_URL: https://perfume.pambydesign.net
+  API_PUBLIC_URL: https://api.perfume.pambydesign.net
+  VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+  VERCEL_TELEMETRY_DISABLED: "1"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  production:
+    # Only a green CI run of a push to main (never a PR run), or a manual run by someone with write access; and only
+    # once the cloud accounts are set up (docs/runbooks/cloud-setup.md), so main stays green before then.
+    if: >-
+      vars.VERCEL_PROJECT_ID_API != '' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: ${{ env.SITE_URL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || inputs.ref || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Release identity
+        id: rel
+        run: |
+          echo "sha=$(git rev-parse --short=7 HEAD)" >> "$GITHUB_OUTPUT"
+          echo "version=$(python -c "import tomllib;print(tomllib.load(open('apps/api/pyproject.toml','rb'))['project']['version'])")" >> "$GITHUB_OUTPUT"
+          npm install -g "$VERCEL_CLI" >/dev/null
+
+      # 1. Database: migrations run before any new code, never at app start (rule 15), on the direct (unpooled) URL.
+      - name: Migrate Neon (expand → migrate → contract)
+        id: migrate
+        working-directory: apps/api
+        env:
+          DATABASE_URL: ${{ secrets.NEON_DATABASE_URL_DIRECT }}
+        run: |
+          pip install -q .
+          alembic upgrade head
+          echo "head=$(alembic heads | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+
+      # 2. API: build here, stage as a production deployment without moving api.perfume.pambydesign.net.
+      - name: Stage API
+        id: api
+        env:
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID_API }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+        run: |
+          vercel pull --yes --environment=production --token "$VERCEL_TOKEN"
+          vercel build --prod --token "$VERCEL_TOKEN"
+          url=$(vercel deploy --prebuilt --prod --skip-domain --token "$VERCEL_TOKEN" \
+            --env DATABASE_URL="$DATABASE_URL" --env DB_POOLING=none --env ENVIRONMENT=production \
+            --env CORS_ORIGINS='["${{ env.SITE_URL }}"]' \
+            --env APP_VERSION="${{ steps.rel.outputs.version }}" --env GIT_SHA="${{ steps.rel.outputs.sha }}")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          rm -rf .vercel
+      - name: Smoke-test staged API
+        env:
+          BYPASS: ${{ secrets.VERCEL_BYPASS_API }}
+          EXPECT_MIGRATION: ${{ steps.migrate.outputs.head }}
+        run: scripts/smoke.sh api "${{ steps.api.outputs.url }}"
+
+      # 3. Website: talks to the exact API deployment staged above, so a website rollback also rolls back the API it
+      #    uses. The bypass secret lets it through Vercel's protection on deployment URLs (server-side only).
+      - name: Stage website
+        id: web
+        env:
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID_WEB }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          API_BYPASS: ${{ secrets.VERCEL_BYPASS_API }}
+          NEXT_PUBLIC_SITE_URL: ${{ env.SITE_URL }}
+        run: |
+          npm ci
+          vercel pull --yes --environment=production --token "$VERCEL_TOKEN"
+          vercel build --prod --token "$VERCEL_TOKEN"
+          url=$(vercel deploy --prebuilt --prod --skip-domain --token "$VERCEL_TOKEN" \
+            --env API_URL="${{ steps.api.outputs.url }}" --env API_PROTECTION_BYPASS="$API_BYPASS" \
+            --env ALLOW_INDEXING=false \
+            --env APP_VERSION="${{ steps.rel.outputs.version }}" --env GIT_SHA="${{ steps.rel.outputs.sha }}")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          rm -rf .vercel
+      - name: Smoke-test staged website
+        env:
+          BYPASS: ${{ secrets.VERCEL_BYPASS_WEB }}
+        run: scripts/smoke.sh web "${{ steps.web.outputs.url }}"
+
+      # 4. Promote both (the domains move to the exact deployments just tested; nothing is rebuilt).
+      - name: Promote
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          VERCEL_PROJECT_ID="${{ vars.VERCEL_PROJECT_ID_API }}" vercel promote "${{ steps.api.outputs.url }}" --yes --token "$VERCEL_TOKEN"
+          VERCEL_PROJECT_ID="${{ vars.VERCEL_PROJECT_ID_WEB }}" vercel promote "${{ steps.web.outputs.url }}" --yes --token "$VERCEL_TOKEN"
+      - name: Smoke-test public domains
+        env:
+          EXPECT_MIGRATION: ${{ steps.migrate.outputs.head }}
+        run: |
+          scripts/smoke.sh api "$API_PUBLIC_URL"
+          scripts/smoke.sh web "$SITE_URL"
+      - name: If this failed after promotion
+        if: failure()
+        run: |
+          echo "::error::Deploy failed. If the domains were already promoted, roll back: docs/runbooks/deploy-and-rollback.md"
+      - name: Summary
+        if: success()
+        run: |
+          {
+            echo "### Deployed ${{ steps.rel.outputs.sha }} (v${{ steps.rel.outputs.version }})"
+            echo "- Website: $SITE_URL ← ${{ steps.web.outputs.url }}"
+            echo "- API: $API_PUBLIC_URL ← ${{ steps.api.outputs.url }}"
+            echo "- Database migration: ${{ steps.migrate.outputs.head }}"
+          } >> "$GITHUB_STEP_SUMMARY"

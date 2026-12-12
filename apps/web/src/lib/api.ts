@@ -4,8 +4,16 @@ import { notFound } from "next/navigation";
 
 export type { Schemas };
 
-/** Server-side only. In Kubernetes this is the in-cluster service URL, e.g. http://perfume-api:8000. */
-export const api = createApiClient(process.env.API_URL ?? "http://localhost:8000");
+/**
+ * Server-side only. In Kubernetes this is the in-cluster service URL, e.g. http://perfume-api:8000.
+ * On Vercel previews the API's deployment URL is behind Deployment Protection, so the website sends the API
+ * project's automation-bypass secret. It never reaches the browser: this module is server-only.
+ */
+const bypass = process.env.API_PROTECTION_BYPASS;
+export const api = createApiClient(
+  process.env.API_URL ?? "http://localhost:8000",
+  bypass ? { headers: { "x-vercel-protection-bypass": bypass } } : {},
+);
 
 /** Thrown when the API is unreachable or fails; shown by the route error boundary. */
 export class CatalogueUnavailable extends Error {

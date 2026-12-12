@@ -87,7 +87,19 @@ branch ─► PR ─► CI: lint · unit · integration · build images · e2e o
      tag vX.Y.Z ► production overlay bumped by PR ► manual Argo CD sync ► smoke tests
 ```
 
-Staging/production deploys start in Phase 3, once the cloud account and cluster exist. See
+**Free cloud preview (Phase 3, live path today):** perfume.pambydesign.net on Vercel Hobby + Neon Free (ADR 0007,
+ADR 0012). Deploys run only from GitHub Actions:
+
+```
+merge to main ─► ci green ─► deploy.yml waits for the owner's approval (environment `production`)
+   ─► alembic upgrade head on Neon ─► stage API ─► smoke ─► stage website ─► smoke ─► promote both ─► smoke domains
+PR ─► preview.yml: Neon branch preview/pr-<n> ─► migrate ─► preview API + website ─► smoke (branch deleted on close)
+```
+
+One-time setup: `docs/runbooks/cloud-setup.md`. Rollback: `docs/runbooks/deploy-and-rollback.md`.
+`make smoke` runs the same smoke test against your local stack.
+
+The Kubernetes/Argo CD path above is kept and tested in CI for the later AWS move (Phase 8); see
 `docs/architecture/devops-design.md`.
 
 ## Website pages

@@ -35,7 +35,17 @@ or `X.Y.Z` (tags) → SBOM + provenance attestations → Trivy scan of the pushe
 
 **Dependabot** — weekly PRs for pip, npm, Docker base images and Actions.
 
-## Delivery (from Phase 3)
+## Delivery — free cloud preview (Phase 3, ADR 0012)
+- Vercel Hobby (`perfume-web`, `perfume-api`) + Neon Free. Vercel Git deploys are off; `deploy.yml` deploys after `ci`
+  passes on main and the owner approves the `production` environment: migrate (direct URL) → stage API with
+  `--prebuilt --prod --skip-domain` → smoke (incl. expected migration) → stage website → smoke → `vercel promote`
+  both → smoke the domains. The website is pinned to the API deployment it was tested with.
+- PRs: `preview.yml` creates Neon branch `preview/pr-<n>` (7-day expiry, deleted on close), migrates it, deploys
+  preview API + website, smoke-tests. `catalogue-load.yml` (manual, dry run by default) loads real data.
+- Secrets in GitHub (environment `production` for database URLs); runtime settings passed per deployment with
+  `vercel deploy --env`. Uptime: `uptime.yml` every 3 hours.
+
+## Delivery — Kubernetes (AWS move, Phase 8)
 - Staging: after `build.yml` on main, a job updates `deploy/k8s/overlays/staging` `newTag` to `sha-<short>` and
   commits; Argo CD auto-syncs. The migration Job runs first as a PreSync hook, then pods roll (`maxUnavailable: 0`).
   A post-deploy smoke test hits `/health/ready` and `/api/v1/meta` and checks the git SHA.

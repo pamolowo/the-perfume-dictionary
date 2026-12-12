@@ -1,0 +1,24 @@
+name: uptime
+# Smoke-tests the public site and API every 3 hours (ADR 0012). A failure emails the owner (GitHub notifies on failed
+# scheduled runs). Skips itself until the cloud setup is done. Runbooks: api-not-ready.md, deploy-and-rollback.md.
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: vars.VERCEL_PROJECT_ID_WEB != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: API
+        run: scripts/smoke.sh api https://api.perfume.pambydesign.net
+      - name: Website
+        run: scripts/smoke.sh web https://perfume.pambydesign.net

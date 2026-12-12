@@ -5,6 +5,16 @@ versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added — free cloud preview (Phase 3, ADR 0012)
+- `deploy.yml`: after CI on main and the owner's approval, migrate Neon → stage API and website on Vercel → smoke →
+  promote → smoke the public domains (perfume.pambydesign.net, api.perfume.pambydesign.net).
+- `preview.yml`: per-PR Neon branch, preview API and website, smoke-tested; branch deleted when the PR closes.
+- `catalogue-load.yml`: manual, dry-run-first load of the real catalogue into the cloud database.
+- `uptime.yml`: smoke test of the public site every 3 hours.
+- `scripts/smoke.sh` and `make smoke`; runbooks for setup, deploy/rollback, API not ready and failed migrations.
+- API runs on Vercel as one Python function (`[tool.vercel] entrypoint`); serverless mode disables prepared
+  statements for Neon's pooler. The website can send Vercel's protection-bypass header to a preview API.
+
 ### Changed — Notes & Assistant refinement (refinement PRD, ADR 0011)
 - Notes: open one-family-per-row layout with colour dots, light separators and family-coloured hover; search
   highlights matches in place with jump links.
